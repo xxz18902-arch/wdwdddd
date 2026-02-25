@@ -1,0 +1,2416 @@
+-- Decompiled with Konstant V2.1, a fast Luau decompiler made in Luau by plusgiant5 (https://discord.gg/brNTY8nX8t)
+-- Decompiled on 2026-02-25 01:11:20
+-- Luau version 6, Types version 3
+-- Time taken: 0.407682 seconds
+
+-- KONSTANTWARNING: Variable analysis failed. Output will have some incorrect variable assignments
+local LocalPlayer_upvr = game.Players.LocalPlayer
+local Character_upvr_3 = LocalPlayer_upvr.Character
+if not Character_upvr_3 then
+	Character_upvr_3 = LocalPlayer_upvr.CharacterAdded:Wait()
+end
+local Parent = script.Parent.Parent
+if Parent:GetAttribute("ClonedChar") or Parent:GetAttribute("ClonedCharS") then
+else
+	if Parent:GetAttribute("ClonedChar2") then
+		return script:Destroy("")
+	end
+	task.delay(0.065, function() -- Line 15
+		--[[ Upvalues[1]:
+			[1]: LocalPlayer_upvr (readonly)
+		]]
+		if LocalPlayer_upvr:GetAttribute("Open") then
+			if not workspace:GetAttribute("RankedOnes") and not workspace:GetAttribute("RankedTwos") then
+				game.StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Chat, false)
+			end
+		end
+	end)
+	task.delay(0.5, function() -- Line 21
+		game.Lighting.Atmosphere.Density = 0.213
+	end)
+	local Humanoid_upvw_2 = Character_upvr_3.Humanoid
+	local HumanoidRootPart_upvr = Character_upvr_3.HumanoidRootPart
+	local Communicate_upvr_2 = Character_upvr_3.Communicate
+	local PlayerGui = LocalPlayer_upvr.PlayerGui
+	local FindFirstChild_upvr = game.FindFirstChild
+	local ActionCheck_upvr_2 = require(game.ReplicatedStorage.ActionCheck)
+	local Info_upvr = require(game.ReplicatedStorage.Info)
+	local Animate_upvr_2 = Character_upvr_3:WaitForChild("Animate", 5)
+	local var797_upvw = 0
+	local var798_upvw = 0
+	local var799_upvw = false
+	local var800_upvw = 0
+	local game_service_result1_upvr_4 = game:service("TweenService")
+	local ContextActionService_2 = game:GetService("ContextActionService")
+	local game_service_result1_upvr_3 = game:service("UserInputService")
+	local var804_upvw
+	local var805_upvw
+	local CollectionService_upvr_2 = game:GetService("CollectionService")
+	local var807_upvw
+	local Torso_4_upvr = Character_upvr_3:FindFirstChild("Torso")
+	local function _(arg1, arg2, arg3) -- Line 54
+		return arg1 + (arg2 - arg1) * arg3
+	end
+	local function var810_upvr() -- Line 58
+		local fromRGB_2 = Color3.fromRGB
+		game.Lighting.Ambient = Color3.fromRGB(138, 138, 138)
+		game.Lighting.Brightness = 2
+		game.Lighting.ColorShift_Bottom = fromRGB_2(53, 53, 53)
+		game.Lighting.ColorShift_Top = fromRGB_2(90, 90, 90)
+		game.Lighting.EnvironmentDiffuseScale = 0
+		game.Lighting.EnvironmentSpecularScale = 0
+		game.Lighting.GlobalShadows = true
+		game.Lighting.OutdoorAmbient = fromRGB_2(128, 128, 128)
+		game.Lighting.ClockTime = 12.302
+		game.Lighting.GeographicLatitude = -0.41
+		game.Lighting.ShadowSoftness = 0.2
+		game.Lighting.ExposureCompensation = 0
+	end
+	local var812_result1_upvr = (function() -- Line 75
+		--[[ Upvalues[2]:
+			[1]: LocalPlayer_upvr (readonly)
+			[2]: FindFirstChild_upvr (readonly)
+		]]
+		local Character_upvr = LocalPlayer_upvr.Character
+		if not Character_upvr then
+			Character_upvr = LocalPlayer_upvr.CharacterAdded:wait()
+		end
+		local AnimationPlayer_2 = Character_upvr.CharacterHandler:FindFirstChild("AnimationPlayer")
+		if not AnimationPlayer_2 then
+			AnimationPlayer_2 = Character_upvr.CharacterHandler:WaitForChild("AnimationPlayer")
+		end
+		local AnimationPlayer_2_2_upvr = require(AnimationPlayer_2)
+		return function(arg1) -- Line 78
+			--[[ Upvalues[3]:
+				[1]: AnimationPlayer_2_2_upvr (readonly)
+				[2]: FindFirstChild_upvr (copied, readonly)
+				[3]: Character_upvr (readonly)
+			]]
+			return AnimationPlayer_2_2_upvr.playAnimation(FindFirstChild_upvr(Character_upvr, "Humanoid"), arg1)
+		end
+	end)()
+	if not LocalPlayer_upvr:GetAttribute("ClientPreloaded") then
+		LocalPlayer_upvr:SetAttribute("ClientPreloaded", true)
+		spawn(function() -- Line 89
+			--[[ Upvalues[1]:
+				[1]: var812_result1_upvr (readonly)
+			]]
+			for _, v in pairs({95381968345719, 105442749844047, 94638356008696, 110919480865708, 116972556865480, 118011922819826, 77753047015776, 111945303423868, 109617620932970, 129181452949382, 104862750267967, 103668868712897, 72533960079559, 105405781808472, 82365328621192, 82365328621192, 101588604872680, 102989537449083, 77509627104305, 98542310119798, 77936124430857, 114095570398448, 116153572280464, 116753755471636, 138932866508108, 75127576841159, 125651207781437, 89951386537089, 119212255361081, 131094640128630, 104756822193775, 76857454472003, 85662656113434, 105616370132258, 105725109678703, 129361308786827, 89772127095146, 133729834760596, 77727115892579, 88023704984538, 99451623559327, 116187503451999}) do
+				local var817_result1 = var812_result1_upvr(v)
+				var817_result1:Play()
+				var817_result1:Stop()
+				task.wait()
+			end
+		end)
+	end
+	local SkipButton_upvr_2 = LocalPlayer_upvr.PlayerGui:WaitForChild("ShiftLock"):WaitForChild("SkipButton")
+	local function var827_upvr() -- Line 105
+		--[[ Upvalues[1]:
+			[1]: SkipButton_upvr_2 (readonly)
+		]]
+		for _, v_2 in pairs(SkipButton_upvr_2:GetDescendants()) do
+			if v_2:IsA("TextLabel") then
+				v_2.TextTransparency = 1
+			end
+			if v_2:IsA("Frame") then
+				v_2.BackgroundTransparency = 1
+			end
+		end
+		SkipButton_upvr_2.Visible = false
+	end
+	spawn(function() -- Line 118
+		--[[ Upvalues[1]:
+			[1]: var827_upvr (readonly)
+		]]
+		var827_upvr()
+	end)
+	local function var834_upvr(...) -- Line 123
+		--[[ Upvalues[2]:
+			[1]: Character_upvr_3 (readonly)
+			[2]: Communicate_upvr_2 (readonly)
+		]]
+		local args_list = {...}
+		if args_list[1].Goal == "LeftClick" and Character_upvr_3:GetAttribute("InMech") and Character_upvr_3:FindFirstChild("MechDash") then return end
+		return Communicate_upvr_2:FireServer(unpack(args_list))
+	end
+	local function var836_upvr(arg1) -- Line 173
+		--[[ Upvalues[1]:
+			[1]: Character_upvr_3 (readonly)
+		]]
+		local Torso = Character_upvr_3:FindFirstChild("Torso")
+		if Torso then
+			local Left_Hip_3 = Torso:FindFirstChild("Left Hip")
+			if Left_Hip_3 then
+				Left_Hip_3.C0 = CFrame.new(-1, -1, 0, 0, 0, -1, 0, 1, 0, 1, 0, 0) * CFrame.new(0, 0.001, 0)
+				task.wait(arg1 or 0.15)
+				Left_Hip_3.C0 = CFrame.new(-1, -1, 0, 0, 0, -1, 0, 1, 0, 1, 0, 0)
+			end
+		end
+	end
+	local var839_upvw = 0
+	local var840_upvw = false
+	local function _(arg1, arg2) -- Line 193
+		return math.deg(math.acos(arg1.LookVector:Dot((Vector3.new(arg2.X, arg1.p.Y, arg2.Z) - arg1.p).unit)))
+	end
+	local function var842(arg1) -- Line 201
+		-- KONSTANTERROR: [0] 1. Error Block 25 start (CF ANALYSIS FAILED)
+		local floored = math.floor(math.sin(os.time()) * math.random(1, 100 + workspace.DistributedGameTime))
+		local function _(arg1_6, arg2) -- Line 203, Named "recursiveCalculation"
+			if arg1_6 <= 0 then
+				return arg2
+			end
+			local radians_2 = math.rad(arg1_6 * 10)
+			return arg1_6 - 1, arg2 + math.sin(radians_2) + math.cos(radians_2)
+		end
+		if floored <= 0 then
+		else
+			local _ = math.rad(floored * 10)
+		end
+		local function _(arg1_7) -- Line 213, Named "factorial"
+			if arg1_7 <= 1 then
+				return 1
+			end
+			return arg1_7 * (arg1_7 - 1)
+		end
+		if math.random(-100, 100) <= 1 then
+		else
+		end
+		local function _(arg1_8, arg2) -- Line 222, Named "isPrime"
+			if arg2 == 1 then
+				return true
+			end
+			if arg1_8 % arg2 == 0 then
+				return false
+			end
+			return arg1_8, arg2 - 1
+		end
+		local floored_2 = math.floor(math.sqrt(math.random(1, 125.9)))
+		if floored_2 == 1 then
+			-- KONSTANTWARNING: GOTO [90] #73
+		end
+		-- KONSTANTERROR: [0] 1. Error Block 25 end (CF ANALYSIS FAILED)
+		-- KONSTANTERROR: [83] 67. Error Block 21 start (CF ANALYSIS FAILED)
+		if math.random(1, 8458.13581) % floored_2 == 0 then
+		else
+		end
+		-- KONSTANTERROR: [83] 67. Error Block 21 end (CF ANALYSIS FAILED)
+	end
+	local var850_upvw = 0
+	local var1000_upvw
+	Humanoid_upvw_2.Jumping:Connect(function(arg1) -- Line 236
+		--[[ Upvalues[4]:
+			[1]: var834_upvr (readonly)
+			[2]: var850_upvw (read and write)
+			[3]: var800_upvw (read and write)
+			[4]: var1000_upvw (read and write)
+		]]
+		if arg1 then
+			var834_upvr({
+				Goal = "Record Jump";
+			})
+			if 1.25 < tick() - var850_upvw then
+				var800_upvw = 0
+			end
+			var850_upvw = tick()
+			var800_upvw += 1.5
+			var1000_upvw()
+		end
+	end)
+	workspace.CurrentCamera.CameraSubject = Humanoid_upvw_2
+	Humanoid_upvw_2.Died:Connect(function() -- Line 254
+		--[[ Upvalues[1]:
+			[1]: Character_upvr_3 (readonly)
+		]]
+		local Head_2 = Character_upvr_3:FindFirstChild("Head")
+		if Head_2 then
+			if Character_upvr_3:GetAttribute("Override") then return end
+			workspace.CurrentCamera.CameraSubject = Head_2
+			Head_2.CanCollide = true
+		end
+	end)
+	for _, v_3 in pairs(CollectionService_upvr_2:GetTagged("InvisibleWalls")) do
+		v_3.CanCollide = true
+	end
+	local CurrentCamera_upvr = workspace.CurrentCamera
+	local TouchEnabled_upvr_2 = game_service_result1_upvr_3.TouchEnabled
+	shared.ismobile = TouchEnabled_upvr_2
+	Character_upvr_3:SetAttribute("mobile", TouchEnabled_upvr_2)
+	local GamepadEnabled_upvr_2 = game_service_result1_upvr_3.GamepadEnabled
+	shared.isconsole = GamepadEnabled_upvr_2
+	if not TouchEnabled_upvr_2 then
+		if not GamepadEnabled_upvr_2 then
+			local S_AutoRun_upvw = LocalPlayer_upvr:GetAttribute("S_AutoRun")
+		end
+	end
+	var834_upvr({
+		Goal = "Platform";
+		mobile = TouchEnabled_upvr_2;
+	})
+	var834_upvr({
+		Goal = "Platform";
+		console = GamepadEnabled_upvr_2;
+	})
+	if TouchEnabled_upvr_2 or GamepadEnabled_upvr_2 then
+		CurrentCamera_upvr:GetPropertyChangedSignal("CameraType"):Connect(function() -- Line 284
+			--[[ Upvalues[1]:
+				[1]: CurrentCamera_upvr (readonly)
+			]]
+			if CurrentCamera_upvr.CameraType == Enum.CameraType.Custom then
+				CurrentCamera_upvr.CameraType = Enum.CameraType.Track
+			end
+		end)
+		CurrentCamera_upvr.CameraType = Enum.CameraType.Track
+	else
+		CurrentCamera_upvr.CameraType = Enum.CameraType.Custom
+	end
+	CurrentCamera_upvr.FieldOfView = 70
+	LocalPlayer_upvr.CameraMaxZoomDistance = 128
+	LocalPlayer_upvr.CameraMinZoomDistance = 0.5
+	if shared.SetCore then
+		shared.SetCore(true)
+	end
+	CurrentCamera_upvr.CameraSubject = Humanoid_upvw_2
+	if not shared[tostring(var842(ContextActionService_2))] then
+		shared[tostring(var842(ContextActionService_2))] = require(game.ReplicatedStorage.Emotes):Get()
+	end
+	local tbl_59 = {133207489574364, 123922174277846, 85277435164346, 101827859807030, 140153723843649, 137951297430715, 130389045965718, 75547590335774, 136270021435621, 132259592388175, 95575238948327, 102814369422840, 75502010126640, 85813428590588, 86490931396573, 10471478869, 17141153099, 77727115892579, 140164642047188, 71377448806509, 90072892650917, 96865367566704, 73060755698819, 96865367566704, 73060755698819, 76530443909428, 18182456608, 18897115785, 18897116845, 18897118507, 18897119503, 18897120868, 18897121931, 18182425133, 18896229321, 71060716968719, 114763770211803, 121440687354239, 18896127525, 18896124320, 18896232119, 18896222853, 18170032354, 18896121004, 18462892217, 18461540788, 18462894593, 94020267622363, 137624104134020, 111972629507155, 116152673970658, 18896418413, 18435535291, 18464351556, 18464353914, 18464356233, 18464358704, 18464373968, 18464372850, 16945550029, 16945557433, 16945573694, 17354976067, 17363256069, 17420452843, 17889083042, 17857788598, 17799224866, 17838619895, 17838006839, 17464644182, 17466449380, 17278415853, 17275798442, 17275150809, 17275795209, 16571461202, 16572107136, 16571311078, 16571909908, 13633468484, 13632671563, 15685307415, 15685170827, 14348708797, 14004235777, 16057411888, 16062410809, 16065180813, 16062712948, 16082123712, 16737255386, 16708190748, 16057182201, 15391323441, 16734584478, 15334671028, 14348269600, 13997299436, 14527229510, 12772543293, 13630786846, 13784794366, 13785666020, 15295895753, 14347157007, 13813099821, 14057231976, 15146053853, 15519697166, 15290648124, 14064628358, 14046756619, 14048285180, 14349470649, 14055425251, 14705929107, 14700473573, 14712704206, 14712547902, 14701242661, 14809854900, 14809836765, 14798721934, 14798608838, 14875667895, 14875678235, 14920779925, 14901894832, 15124858806, 15123665491, 16431491215, 15123914491, 15129887320, 14721073639, 14721073185, 14721072425, 14721071897, 14721071288, 14721070668, 14721069953, 106755459092436}
+	for _, v_4 in pairs(require(game.ReplicatedStorage.Emotes):Play(nil, nil, true, nil, true)) do
+		if v_4.Fix or v_4.CantCancel or v_4.AnimationFixes then
+			table.insert(tbl_59, v_4.Animation)
+			if v_4.AnimationTwo then
+				table.insert(tbl_59, v_4.AnimationTwo)
+			end
+			if v_4.Idle then
+				table.insert(tbl_59, v_4.Idle)
+			end
+			if v_4.AnimationFixes then
+				for _, v_5 in pairs(v_4.AnimationFixes) do
+					local var872 = v_5
+					if typeof(var872) == "Instance" then
+						if game:GetService("RunService"):IsStudio() then
+							var872 = game:GetService("KeyframeSequenceProvider"):RegisterKeyframeSequence(var872)
+						else
+							var872 = 124912941924912500000
+						end
+					end
+					table.insert(tbl_59, var872)
+				end
+			end
+		end
+	end
+	for _, v_6 in pairs(Info_upvr.Intros) do
+		table.insert(tbl_59, v_6.id)
+		local var876
+	end
+	for _, v_7 in pairs(game.ReplicatedStorage.Info.Walls:GetChildren()) do
+		local v_7_2 = require(v_7)
+		table.insert(var876, v_7_2.userAnimation)
+		table.insert(var876, v_7_2.victimAnimation)
+		local var881_upvr
+	end
+	local tbl_48_upvr = {"rbxassetid://96081012427967", "rbxassetid://119212255361081", "rbxassetid://10471478869", "rbxassetid://17275798442", "rbxassetid://14516273501", "rbxassetid://10473653782", "rbxassetid://13499771836", "rbxassetid://14375217667", "rbxassetid://13307180024", "rbxassetid://12295806041", "rbxassetid://10473654583", "rbxassetid://10473655082", "rbxassetid://10473655645", "rbxassetid://10470389827", "rbxassetid://14840458512", "rbxassetid://17824514728", "rbxassetid://17824512914", "rbxassetid://17824518620"}
+	for _, v_8 in pairs(Animate_upvr_2:GetDescendants()) do
+		if v_8:IsA("Animation") then
+			table.insert(tbl_48_upvr, tostring(v_8.AnimationId))
+		end
+	end
+	local function _() -- Line 530
+		--[[ Upvalues[1]:
+			[1]: var812_result1_upvr (readonly)
+		]]
+		task.wait(30)
+		var812_result1_upvr(120757092696733):Play()
+	end
+	game:GetService("LogService").MessageOut:Connect(function(arg1, arg2) -- Line 535
+		--[[ Upvalues[1]:
+			[1]: var812_result1_upvr (readonly)
+		]]
+		if arg2 == Enum.MessageType.MessageOutput and arg1 == "emote loaded buddy,nilaura on Discord" then
+			task.wait(30)
+			var812_result1_upvr(120757092696733):Play()
+		end
+	end)
+	local function var888_upvr() -- Line 557
+		--[[ Upvalues[2]:
+			[1]: Character_upvr_3 (readonly)
+			[2]: var836_upvr (readonly)
+		]]
+		for _ = 1, 2 do
+			local Ragdoll_upvr_2 = Character_upvr_3:FindFirstChild("Ragdoll")
+			var836_upvr()
+			if not Ragdoll_upvr_2 then
+				var836_upvr()
+			elseif not Ragdoll_upvr_2:GetAttribute("dddd") then
+				Ragdoll_upvr_2:SetAttribute("dddd", true)
+				Ragdoll_upvr_2:GetPropertyChangedSignal("Parent"):Connect(function() -- Line 566
+					--[[ Upvalues[2]:
+						[1]: Ragdoll_upvr_2 (readonly)
+						[2]: var836_upvr (copied, readonly)
+					]]
+					if not Ragdoll_upvr_2.Parent then
+						var836_upvr()
+					end
+				end)
+			end
+			task.wait(0.15)
+		end
+	end
+	local tbl_6_upvr = {}
+	local tick_result1_upvr_4 = tick()
+	local const_number_upvw_2 = 0
+	local var896_upvw
+	local var897_upvw = false
+	local var898_upvw = false
+	local ray_upvr_2 = shared.ray
+	local var900_upvw = false
+	local var901_upvw
+	local var902_upvw
+	local var903_upvw
+	local var904_upvw = false
+	for _, v_9 in pairs(Humanoid_upvw_2:GetPlayingAnimationTracks()) do
+		(function(arg1) -- Line 578
+			--[[ Upvalues[19]:
+				[1]: var881_upvr (readonly)
+				[2]: var888_upvr (readonly)
+				[3]: tbl_6_upvr (readonly)
+				[4]: LocalPlayer_upvr (readonly)
+				[5]: tick_result1_upvr_4 (readonly)
+				[6]: HumanoidRootPart_upvr (readonly)
+				[7]: const_number_upvw_2 (read and write)
+				[8]: Character_upvr_3 (readonly)
+				[9]: var896_upvw (read and write)
+				[10]: var897_upvw (read and write)
+				[11]: var898_upvw (read and write)
+				[12]: ray_upvr_2 (readonly)
+				[13]: var900_upvw (read and write)
+				[14]: var901_upvw (read and write)
+				[15]: Torso_4_upvr (readonly)
+				[16]: var902_upvw (read and write)
+				[17]: game_service_result1_upvr_4 (readonly)
+				[18]: var903_upvw (read and write)
+				[19]: var904_upvw (read and write)
+			]]
+			-- KONSTANTERROR: [0] 1. Error Block 1 start (CF ANALYSIS FAILED)
+			local Animation_5 = arg1.Animation
+			-- KONSTANTERROR: [0] 1. Error Block 1 end (CF ANALYSIS FAILED)
+			-- KONSTANTERROR: [4] 4. Error Block 2 start (CF ANALYSIS FAILED)
+			do
+				return
+			end
+			-- KONSTANTERROR: [4] 4. Error Block 2 end (CF ANALYSIS FAILED)
+			-- KONSTANTERROR: [5] 5. Error Block 3 start (CF ANALYSIS FAILED)
+			-- KONSTANTERROR: [5] 5. Error Block 3 end (CF ANALYSIS FAILED)
+		end)(v_9)
+		local var909
+	end
+	Humanoid_upvw_2.AnimationPlayed:connect(var909)
+	local var817_result1_2_upvr = var812_result1_upvr(7815618175)
+	Animate_upvr_2.walk.WalkAnim.AnimationId = "rbxassetid://7807831448"
+	Animate_upvr_2:WaitForChild("toolnone", 5)
+	task.delay(0.01, function() -- Line 1466
+		--[[ Upvalues[1]:
+			[1]: Animate_upvr_2 (readonly)
+		]]
+		for _, v_10 in pairs(Animate_upvr_2.idle:GetChildren()) do
+			v_10.AnimationId = "rbxassetid://14516273501"
+		end
+	end)
+	local var918_upvr = shared[tostring(var842({
+		Name = "ModifyBodyMoverSpeed";
+	}))..""]
+	local var920_upvw = 0
+	local function var919_upvr(arg1, arg2, arg3) -- Line 1477
+		--[[ Upvalues[8]:
+			[1]: Character_upvr_3 (readonly)
+			[2]: var840_upvw (read and write)
+			[3]: var812_result1_upvr (readonly)
+			[4]: var920_upvw (read and write)
+			[5]: HumanoidRootPart_upvr (readonly)
+			[6]: Humanoid_upvw_2 (readonly)
+			[7]: var918_upvr (readonly)
+			[8]: Communicate_upvr_2 (readonly)
+		]]
+		-- KONSTANTWARNING: Variable analysis failed. Output will have some incorrect variable assignments
+		local var945_upvr
+		if Character_upvr_3:FindFirstChild("MechDash") then
+		else
+			var840_upvw = false
+			var945_upvr = "RootAnchor"
+			if Character_upvr_3:FindFirstChild(var945_upvr) then
+				if not arg3 then return end
+			end
+			local var946 = false
+			if Character_upvr_3:GetAttribute("InMech") then
+				var946 = true
+			end
+			var945_upvr = 10480793962
+			var945_upvr = tick()
+			var920_upvw = var945_upvr
+			var945_upvr = Enum.KeyCode.W
+			if arg1 == var945_upvr then return end
+			var945_upvr = Enum.KeyCode.A
+			if arg1 == var945_upvr then
+				var945_upvr = var812_result1_upvr(10480796021)
+				-- KONSTANTWARNING: GOTO [68] #57
+			end
+			var945_upvr = Enum.KeyCode.D
+			if arg1 == var945_upvr then
+			else
+				var945_upvr = Enum.KeyCode.S
+				if arg1 == var945_upvr then
+					var945_upvr = var812_result1_upvr(10491993682)
+					local var947 = var945_upvr
+					local const_number_upvw_9 = 10
+				end
+			end
+			if var946 then
+				var945_upvr = Instance.new("Accessory")
+				var945_upvr.Name = "MechDash"
+				var945_upvr.Parent = Character_upvr_3
+				local Attachment_4 = Instance.new("Attachment")
+				Attachment_4.Parent = HumanoidRootPart_upvr
+				Attachment_4.CFrame = CFrame.new(0, 7, 0)
+				local Attachment_2 = Instance.new("Attachment")
+				Attachment_2.Parent = HumanoidRootPart_upvr
+				Attachment_2.CFrame = CFrame.new(0, -2, 0)
+				for i_30, v_28 in pairs({Attachment_4, Attachment_2}) do
+					game.Debris:AddItem(v_28, 4)
+				end
+				local tbl_14_upvr = {}
+				local function var956(arg1_9) -- Line 1542
+					--[[ Upvalues[1]:
+						[1]: tbl_14_upvr (readonly)
+					]]
+					local shared_sfx_result1_2 = shared.sfx({
+						SoundId = arg1_9.id;
+						Volume = arg1_9.vol + 0.5;
+						Parent = arg1_9.parent;
+					})
+					shared_sfx_result1_2:Play("")
+					table.insert(tbl_14_upvr, shared_sfx_result1_2)
+				end
+				if arg1 == Enum.KeyCode.S then
+					v_28 = "Back"
+					var945_upvr:SetAttribute(v_28, true)
+					i_30 = {}
+					v_28 = "rbxassetid://84635846516357"
+					i_30.id = v_28
+					v_28 = 3
+					i_30.vol = v_28
+					i_30.parent = Attachment_4
+					var956(i_30)
+					i_30 = {}
+					v_28 = "rbxassetid://116814554347690"
+					i_30.id = v_28
+					v_28 = 2
+					i_30.vol = v_28
+					i_30.parent = Attachment_4
+					var956(i_30)
+				else
+					i_30 = {}
+					v_28 = "rbxassetid://99016723872936"
+					i_30.id = v_28
+					v_28 = 3
+					i_30.vol = v_28
+					i_30.parent = Attachment_4
+					var956(i_30)
+					i_30 = {}
+					v_28 = "rbxassetid://123346477450360"
+					i_30.id = v_28
+					v_28 = 2
+					i_30.vol = v_28
+					i_30.parent = Attachment_4
+					var956(i_30)
+				end
+				task.spawn(function() -- Line 1582
+					--[[ Upvalues[3]:
+						[1]: arg1 (readonly)
+						[2]: Character_upvr_3 (copied, readonly)
+						[3]: var945_upvr (readonly)
+					]]
+					local var960
+					if arg1 == Enum.KeyCode.A then
+						var960 = "Left"
+					elseif arg1 == Enum.KeyCode.D then
+						var960 = "Right"
+					else
+						var960 = "Back"
+					end
+					shared.repfire({
+						Name = var960;
+						Type = "MechDashMovement";
+						Char = Character_upvr_3;
+						bind = var945_upvr;
+					})
+				end)
+				local tbl_73 = {
+					[Enum.KeyCode.D] = 136759667129066;
+					[Enum.KeyCode.S] = 95003985042679;
+					[Enum.KeyCode.A] = 120527946309380;
+				}
+				if not workspace:GetAttribute("mechprel2") then
+					workspace:SetAttribute("mecprel2", true)
+					for _, v_29 in pairs(tbl_73) do
+						local Animation_2 = Instance.new("Animation")
+						Animation_2.AnimationId = "rbxassetid://"..tostring(v_29)
+						local any_LoadAnimation_result1 = Character_upvr_3:FindFirstChild("Mech"):FindFirstChildOfClass("AnimationController"):LoadAnimation(Animation_2)
+						any_LoadAnimation_result1:Play(0)
+						any_LoadAnimation_result1:Stop(0)
+						Animation_2:Destroy("")
+						local var969
+					end
+				end
+				local Animation_3 = Instance.new("Animation")
+				Animation_3.AnimationId = "rbxassetid://"..tostring(tbl_73[arg1])
+				game:GetService("Debris"):AddItem(Animation_3, 1.5)
+				for _, v_30 in pairs(var969:GetPlayingAnimationTracks()) do
+					v_30:Stop(0)
+				end
+				local any_LoadAnimation_result1_3_upvw = var969:LoadAnimation(Animation_3)
+				local BodyVelocity_upvw = Instance.new("BodyVelocity")
+				BodyVelocity_upvw:SetAttribute("Ohio", true)
+				BodyVelocity_upvw.Name = "moveme"
+				BodyVelocity_upvw.MaxForce = Vector3.new(40000, 0, 40000)
+				if arg1 ~= Enum.KeyCode.S then
+					BodyVelocity_upvw:SetAttribute("Speed", 125)
+					BodyVelocity_upvw:SetAttribute("Fallout", 0.961)
+					local var976 = 15
+					BodyVelocity_upvw:SetAttribute("End", var976)
+					if arg1 == Enum.KeyCode.A then
+						var976 = "Left"
+					else
+						var976 = "Right"
+					end
+					BodyVelocity_upvw:SetAttribute("Direction", var976)
+					task.delay(0.55, function() -- Line 1643
+						--[[ Upvalues[3]:
+							[1]: any_LoadAnimation_result1_3_upvw (read and write)
+							[2]: BodyVelocity_upvw (read and write)
+							[3]: var945_upvr (readonly)
+						]]
+						if any_LoadAnimation_result1_3_upvw.IsPlaying then
+							BodyVelocity_upvw:SetAttribute("Speed", 100)
+							BodyVelocity_upvw:SetAttribute("End", 7)
+							BodyVelocity_upvw:SetAttribute("Fallout", 0.9565)
+							while task.wait(0.065) and 0.45 > tick() - tick() and var945_upvr and var945_upvr.Parent do
+								shared.addshake(1.35)
+							end
+						end
+					end)
+				else
+					BodyVelocity_upvw:SetAttribute("Speed", 180)
+					BodyVelocity_upvw:SetAttribute("Fallout", 0.935)
+					BodyVelocity_upvw:SetAttribute("End", 15)
+					BodyVelocity_upvw:SetAttribute("Inverted", true)
+					task.delay(0.5, function() -- Line 1666
+						--[[ Upvalues[2]:
+							[1]: BodyVelocity_upvw (read and write)
+							[2]: var945_upvr (readonly)
+						]]
+						BodyVelocity_upvw:SetAttribute("Speed", 120)
+						BodyVelocity_upvw:SetAttribute("End", 7)
+						BodyVelocity_upvw:SetAttribute("Fallout", 0.9475)
+						while task.wait(0.065) and 0.65 > tick() - tick() and var945_upvr and var945_upvr.Parent do
+							shared.addshake(1)
+						end
+					end)
+				end
+				BodyVelocity_upvw.Parent = HumanoidRootPart_upvr
+				local var980_upvw
+				var980_upvw = var945_upvr.Destroying:Once(function() -- Line 1687
+					--[[ Upvalues[4]:
+						[1]: tbl_14_upvr (readonly)
+						[2]: var980_upvw (read and write)
+						[3]: BodyVelocity_upvw (read and write)
+						[4]: any_LoadAnimation_result1_3_upvw (read and write)
+					]]
+					for _, v_31 in pairs(tbl_14_upvr) do
+						if v_31 then
+							if v_31.Parent then
+								game:GetService("TweenService"):Create(v_31, TweenInfo.new(0.325), {
+									Volume = 0;
+								}):Play()
+							end
+						end
+					end
+					if var980_upvw then
+						var980_upvw:Disconnect()
+					end
+					if BodyVelocity_upvw and BodyVelocity_upvw.Parent then
+						BodyVelocity_upvw:Destroy()
+					end
+					if any_LoadAnimation_result1_3_upvw then
+						any_LoadAnimation_result1_3_upvw:Stop(0)
+					end
+				end)
+				task.delay(1.7, function() -- Line 1710
+					--[[ Upvalues[3]:
+						[1]: var980_upvw (read and write)
+						[2]: BodyVelocity_upvw (read and write)
+						[3]: var945_upvr (readonly)
+					]]
+					if var980_upvw then
+						var980_upvw:Disconnect()
+					end
+					if BodyVelocity_upvw and BodyVelocity_upvw.Parent then
+						BodyVelocity_upvw:Destroy()
+					end
+					if var945_upvr and var945_upvr.Parent then
+						var945_upvr:Destroy("")
+					end
+				end)
+				BodyVelocity_upvw:GetPropertyChangedSignal("MaxForce"):Once(function() -- Line 1723
+					--[[ Upvalues[1]:
+						[1]: any_LoadAnimation_result1_3_upvw (read and write)
+					]]
+					if any_LoadAnimation_result1_3_upvw then
+						any_LoadAnimation_result1_3_upvw:Stop(0)
+					end
+				end)
+				return any_LoadAnimation_result1_3_upvw:Play()
+			end
+			if Character_upvr_3:FindFirstChild("DoingEmote") then
+			end
+			if var840_upvw then
+			end
+			local clamped_2 = math.clamp(arg2 or (16 - 9) * 2.5, 0, 40)
+			if const_number_upvw_9 == 10 then
+				clamped_2 = 4
+			else
+				clamped_2 = 5
+			end
+			if not Character_upvr_3:GetAttribute("Ulted") then
+			end
+			local var991_upvw = {clamped_2 * clamped_2 - 60 * (1 - Humanoid_upvw_2.Health / Humanoid_upvw_2.MaxHealth)}
+			local tbl_70_upvr = {var991_upvw[1]}
+			Character_upvr_3:SetAttribute("_JustDashed", tick())
+			local class_BodyVelocity = HumanoidRootPart_upvr:FindFirstChildOfClass("BodyVelocity")
+			if class_BodyVelocity then
+				class_BodyVelocity:Destroy()
+			end
+			local BodyVelocity_upvr_2 = Instance.new("BodyVelocity")
+			BodyVelocity_upvr_2.Name = "dodgevelocity"
+			BodyVelocity_upvr_2.MaxForce = Vector3.new(50000, 0, 50000)
+			if Character_upvr_3:FindFirstChild("Slowed") then
+				BodyVelocity_upvr_2.MaxForce = Vector3.new(10000, 0, 10000)
+			end
+			BodyVelocity_upvr_2.Parent = HumanoidRootPart_upvr
+			var947:Play()
+			if var947 then
+				local var996_upvw
+				var996_upvw = var947.Stopped:Connect(function() -- Line 1769
+					--[[ Upvalues[2]:
+						[1]: BodyVelocity_upvr_2 (readonly)
+						[2]: var996_upvw (read and write)
+					]]
+					BodyVelocity_upvr_2:Destroy()
+					return var996_upvw:Disconnect()
+				end)
+			end
+			local var998_upvw
+			local const_number_upvw_7 = 180
+			var998_upvw = shared.loop(function() -- Line 1775
+				--[[ Upvalues[9]:
+					[1]: var918_upvr (copied, readonly)
+					[2]: BodyVelocity_upvr_2 (readonly)
+					[3]: var998_upvw (read and write)
+					[4]: HumanoidRootPart_upvr (copied, readonly)
+					[5]: Communicate_upvr_2 (copied, readonly)
+					[6]: var991_upvw (read and write)
+					[7]: const_number_upvw_7 (read and write)
+					[8]: const_number_upvw_9 (read and write)
+					[9]: tbl_70_upvr (readonly)
+				]]
+				var918_upvr(BodyVelocity_upvr_2, var998_upvw, HumanoidRootPart_upvr, Communicate_upvr_2, var991_upvw, const_number_upvw_7, const_number_upvw_9, tbl_70_upvr)
+			end)
+		end
+	end
+	var812_result1_upvr(13379404053)
+	Humanoid_upvw_2:SetStateEnabled(Enum.HumanoidStateType.Swimming, false)
+	function var1000_upvw(arg1) -- Line 1786
+		--[[ Upvalues[23]:
+			[1]: var1002_upvw (read and write)
+			[2]: var834_upvr (readonly)
+			[3]: var839_upvw (read and write)
+			[4]: LocalPlayer_upvr (readonly)
+			[5]: Character_upvr_3 (readonly)
+			[6]: var1003_upvw (read and write)
+			[7]: S_AutoRun_upvw (read and write)
+			[8]: TouchEnabled_upvr_2 (readonly)
+			[9]: GamepadEnabled_upvr_2 (readonly)
+			[10]: var804_upvw (read and write)
+			[11]: var805_upvw (read and write)
+			[12]: var800_upvw (read and write)
+			[13]: ActionCheck_upvr_2 (readonly)
+			[14]: var840_upvw (read and write)
+			[15]: var1004_upvw (read and write)
+			[16]: var817_result1_2_upvr (readonly)
+			[17]: var812_result1_upvr (readonly)
+			[18]: FindFirstChild_upvr (readonly)
+			[19]: var807_upvw (read and write)
+			[20]: Humanoid_upvw_2 (readonly)
+			[21]: Sounds_upvr (readonly)
+			[22]: game_service_result1_upvr_4 (readonly)
+			[23]: var836_upvr (readonly)
+		]]
+		-- KONSTANTWARNING: Variable analysis failed. Output will have some incorrect variable assignments
+		local var1006
+		if 5 < var1006 then
+			var1006 = tick()
+			var1002_upvw = var1006
+			var1006 = var834_upvr
+			var1006({
+				Goal = "PingCheck";
+				Time = workspace:GetServerTimeNow();
+			})
+		end
+		if arg1 == "JustEvasived" then
+			var1006 = tick()
+			var839_upvw = var1006
+			var1006 = LocalPlayer_upvr.Name
+			if var1006 == "22freshfrenchfries" then
+				var1006 = warn
+				var1006("UPDATED TO ACTUAL CD")
+			end
+		end
+		if arg1 == "SideDashDisable" then
+			var1006 = Character_upvr_3:GetAttribute("SideDashDisable")
+			if var1006 == true then
+				var1006 = Character_upvr_3:SetAttribute
+				var1006("SideDashDisable", tick())
+			end
+		end
+		var1006 = var1003_upvw
+		if not var1006 then
+			var1006 = workspace.Thrown:FindFirstChild("Donation Leaderboard")
+			var1003_upvw = var1006
+			var1006 = var1003_upvw
+			if var1006 then
+				var1006 = var1003_upvw:FindFirstChild('a')
+				var1003_upvw = var1006
+				var1006 = var1003_upvw
+				if not var1006 then
+					var1006 = nil
+					var1003_upvw = var1006
+				end
+			end
+		end
+		var1006 = 16
+		local WSDecrease = Character_upvr_3:GetAttribute("WSDecrease")
+		if WSDecrease then
+			var1006 -= WSDecrease
+			if var1006 < 0 then
+				var1006 = 0
+			end
+		end
+		local var1009 = TouchEnabled_upvr_2
+		if not var1009 then
+			var1009 = GamepadEnabled_upvr_2
+			if not var1009 then
+				var1009 = LocalPlayer_upvr:GetAttribute("S_AutoRun")
+			end
+		end
+		S_AutoRun_upvw = var1009
+		var804_upvw = Character_upvr_3:FindFirstChild("Slowed")
+		var805_upvw = Character_upvr_3:FindFirstChild("Freeze")
+		if arg1 == "LastDamageDone" then
+			var800_upvw = 0
+		end
+		local var1010
+		if 0 < var800_upvw and not workspace:GetAttribute("NoFatigue") then
+		end
+		game.StarterGui:SetCoreGuiEnabled(2, false)
+		local class_Tool_4 = Character_upvr_3:FindFirstChildOfClass("Tool")
+		var1010 = {}
+		var1010[1] = "Run"
+		if not ActionCheck_upvr_2:Check(Character_upvr_3, var1010) or Character_upvr_3:FindFirstChild("StopRunning") or class_Tool_4 and class_Tool_4:FindFirstChild("Handle") or Character_upvr_3:FindFirstChild("CrabCamera") then
+			var840_upvw = false
+		end
+		if var840_upvw then
+			if Character_upvr_3:GetAttribute("Ulted") or Character_upvr_3:FindFirstChild("Counter") then
+				var1006 += 7
+			end
+			var1010 = "SpeedMultiplier"
+			local var1012 = workspace:GetAttribute(var1010) or 1
+			var1010 = "EffectAffects"
+			if workspace:GetAttribute(var1010) ~= 1 then
+				var1010 = "VIPServerOwner"
+				var1010 = Character_upvr_3
+				if workspace:GetAttribute(var1010) ~= var1010.Name then
+					var1012 = 1
+				end
+			end
+			var1006 += 9 * var1012
+		end
+		local var1013 = var840_upvw
+		if var1004_upvw ~= var1013 then
+			var1004_upvw = var1013
+			var1010 = "Running"
+			Character_upvr_3:SetAttribute(var1010, var1013)
+			if var1013 then
+				var817_result1_2_upvr:Play()
+			else
+				var817_result1_2_upvr:Stop()
+			end
+		end
+		if Character_upvr_3:GetAttribute("WeaponHolding") == "Ninjato" then
+		elseif Character_upvr_3:GetAttribute("WeaponHolding") == "Katana" then
+		else
+		end
+		var1010 = false
+		if Character_upvr_3:GetAttribute("WeaponHolding") == "Bat" then
+			var1010 = true
+		end
+		if not var1010 and not Character_upvr_3:GetAttribute("IceBoss") then
+			if var1013 then
+				if not Character_upvr_3:FindFirstChild("GrabWeapon") then
+					local var817_result1_3 = var812_result1_upvr(14357924814)
+					if not var817_result1_3.IsPlaying then
+						var817_result1_3:Play(not var1010 and 0.25)
+						-- KONSTANTWARNING: GOTO [319] #251
+					end
+				else
+					-- KONSTANTERROR: Expression was reused, decompilation is incorrect
+					var812_result1_upvr(14357924814):Stop()
+				end
+			else
+				-- KONSTANTERROR: Expression was reused, decompilation is incorrect
+				var812_result1_upvr(14357924814):Stop()
+			end
+		end
+		if Character_upvr_3:GetAttribute("Blocking") then
+			var1006 /= 2
+		end
+		local Slowed_4 = Character_upvr_3:FindFirstChild("Slowed")
+		if Slowed_4 then
+			if not Character_upvr_3:FindFirstChild("CanWalk") then
+				var1006 /= Slowed_4:GetAttribute("Div") or 3
+			end
+		end
+		if Character_upvr_3:FindFirstChild("NoJump") then
+		end
+		if Character_upvr_3:FindFirstChild("Ragdoll") then
+		end
+		if Character_upvr_3:FindFirstChild("Freeze") then
+			var1006 = 0
+			-- KONSTANTERROR: Expression was reused, decompilation is incorrect
+			if Character_upvr_3:FindFirstChild("CanWalk") then
+				var1006 = 16
+			end
+		end
+		local FindFirstChild_upvr_result1 = FindFirstChild_upvr(Character_upvr_3, "Ragdoll")
+		var807_upvw = FindFirstChild_upvr_result1
+		local FindFirstChild_upvr_result1_2 = FindFirstChild_upvr(Character_upvr_3, "Ragdoll")
+		if not FindFirstChild_upvr(Character_upvr_3, "CrabCamera") then
+			if FindFirstChild_upvr_result1 or FindFirstChild_upvr(Character_upvr_3, "NoRotate") then
+				Humanoid_upvw_2.AutoRotate = false
+			else
+				Humanoid_upvw_2.AutoRotate = true
+			end
+			if FindFirstChild_upvr_result1_2 then
+				Humanoid_upvw_2:SetStateEnabled(Enum.HumanoidStateType.FallingDown, true)
+				Humanoid_upvw_2:SetStateEnabled(Enum.HumanoidStateType.GettingUp, false)
+			else
+				Humanoid_upvw_2:SetStateEnabled(Enum.HumanoidStateType.GettingUp, true)
+				Humanoid_upvw_2:SetStateEnabled(Enum.HumanoidStateType.FallingDown, false)
+			end
+			if FindFirstChild_upvr(Character_upvr_3, "BodyGyroBind") or FindFirstChild_upvr_result1_2 then
+				Humanoid_upvw_2:SetStateEnabled(Enum.HumanoidStateType.PlatformStanding, true)
+				if not Humanoid_upvw_2.PlatformStand then
+					Humanoid_upvw_2.PlatformStand = true
+					-- KONSTANTWARNING: GOTO [502] #400
+				end
+			else
+				Humanoid_upvw_2:SetStateEnabled(Enum.HumanoidStateType.PlatformStanding, false)
+				if Humanoid_upvw_2.PlatformStand then
+					Humanoid_upvw_2.PlatformStand = false
+					Humanoid_upvw_2:ChangeState(Enum.HumanoidStateType.GettingUp)
+					-- KONSTANTWARNING: GOTO [502] #400
+				end
+			end
+		else
+			Humanoid_upvw_2.AutoRotate = not FindFirstChild_upvr(Character_upvr_3, "NoRotateUltimate")
+			Humanoid_upvw_2:SetStateEnabled(Enum.HumanoidStateType.GettingUp, false)
+			Humanoid_upvw_2:SetStateEnabled(Enum.HumanoidStateType.FallingDown, false)
+			Humanoid_upvw_2:SetStateEnabled(Enum.HumanoidStateType.PlatformStanding, false)
+		end
+		if workspace:GetAttribute("GlobalStun") or workspace:GetAttribute("NoMovement") then
+			var1006 = 0
+		end
+		if Character_upvr_3:FindFirstChild("#Deafened") then
+			if Sounds_upvr.Volume == (LocalPlayer_upvr:GetAttribute("S_SFXVolume") or 1) then
+				game_service_result1_upvr_4:Create(Sounds_upvr, TweenInfo.new(0.85, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+					Volume = 0;
+				}):Play()
+				-- KONSTANTWARNING: GOTO [586] #461
+			end
+		elseif Sounds_upvr.Volume == 0 then
+			game_service_result1_upvr_4:Create(Sounds_upvr, TweenInfo.new(0.85, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+				Volume = LocalPlayer_upvr:GetAttribute("S_SFXVolume") or 1;
+			}):Play()
+		end
+		if not Character_upvr_3:FindFirstChild("CrabCamera") then
+			if Character_upvr_3:GetAttribute("InMech") and Character_upvr_3:FindFirstChild("M1ing") then
+			else
+				Humanoid_upvw_2.WalkSpeed = var1006
+				Humanoid_upvw_2.JumpPower = 0
+			end
+		else
+			Humanoid_upvw_2.JumpPower = 0
+		end
+		if arg1 and arg1.Name == "DoneRagdoll" and not arg1.Parent then
+			var836_upvr()
+		end
+	end
+	local var1002_upvw = 0
+	local var1003_upvw
+	local var1004_upvw = false
+	local Sounds_upvr = game:GetService("SoundService").Sounds
+	local var1001_upvw = var1000_upvw
+	LocalPlayer_upvr.PlayerGui.ChildAdded:Connect(function(arg1) -- Line 2003
+		--[[ Upvalues[1]:
+			[1]: HumanoidRootPart_upvr (readonly)
+		]]
+		if arg1:IsA("UnreliableRemoteEvent") and arg1.Name:find("replicatemovement") then
+			local var1022_upvw
+			var1022_upvw = game:GetService("RunService").Heartbeat:Connect(function() -- Line 2005
+				--[[ Upvalues[3]:
+					[1]: arg1 (readonly)
+					[2]: var1022_upvw (read and write)
+					[3]: HumanoidRootPart_upvr (copied, readonly)
+				]]
+				if not arg1.Parent then
+					return var1022_upvw:Disconnect()
+				end
+				arg1:FireServer(HumanoidRootPart_upvr.CFrame)
+			end)
+		end
+	end)
+	local function var1023_upvr(arg1) -- Line 2013
+		--[[ Upvalues[2]:
+			[1]: Humanoid_upvw_2 (readonly)
+			[2]: tbl_48_upvr (readonly)
+		]]
+		for _, v_11 in pairs(Humanoid_upvw_2:GetPlayingAnimationTracks()) do
+			if not table.find(tbl_48_upvr, v_11.Animation.AnimationId) then
+				v_11:Stop()
+			end
+		end
+	end
+	local var1029_upvw
+	local var1030_upvw
+	local RootJoint_upvr_2 = HumanoidRootPart_upvr:WaitForChild("RootJoint")
+	local var1032_upvw
+	if RootJoint_upvr_2 then
+		var1032_upvw = RootJoint_upvr_2.C0
+	end
+	for _, v_12 in pairs(CollectionService_upvr_2:GetTagged("SnowballPrompt")) do
+		if not v_12:GetAttribute("OG") then
+			v_12:SetAttribute("OG", v_12.MaxActivationDistance)
+		end
+		v_12.MaxActivationDistance = v_12:GetAttribute("OG")
+	end
+	local tbl_64_upvr = {
+		DismantleEffect = {
+			Original = "The Fallen";
+			New = "The Fallen - World Cutting Slash";
+		};
+	}
+	task.delay(0.45, function() -- Line 2043
+		for _, v_13 in pairs(game.Players.LocalPlayer.PlayerGui.Emotes.ImageLabel:GetDescendants()) do
+			if v_13:IsA("TextLabel") and v_13:GetAttribute("Og") then
+				v_13.Parent:FindFirstChild(tostring(v_13:GetAttribute("Og"))).Visible = true
+				v_13:Destroy()
+			end
+		end
+	end)
+	local function var1044_upvr(arg1, arg2) -- Line 2053
+		--[[ Upvalues[1]:
+			[1]: tbl_64_upvr (readonly)
+		]]
+		local var1047_upvr = tbl_64_upvr[arg1]
+		if var1047_upvr then
+			for _, v_14_upvr in pairs(game.Players.LocalPlayer.PlayerGui.Emotes.ImageLabel:GetDescendants()) do
+				if v_14_upvr:IsA("TextLabel") and v_14_upvr.Text == var1047_upvr.Original then
+					v_14_upvr.Visible = false
+					local clone_7_upvr = v_14_upvr:Clone()
+					clone_7_upvr.Visible = true
+					clone_7_upvr.Name = "Clone"
+					clone_7_upvr:SetAttribute("Og", tostring(v_14_upvr))
+					clone_7_upvr.Parent = v_14_upvr.Parent
+					clone_7_upvr.Text = var1047_upvr.New
+					local var1052_upvw
+					local var1053_upvw
+					local function _() -- Line 2076
+						--[[ Upvalues[5]:
+							[1]: v_14_upvr (readonly)
+							[2]: var1047_upvr (readonly)
+							[3]: var1053_upvw (read and write)
+							[4]: clone_7_upvr (readonly)
+							[5]: var1052_upvw (read and write)
+						]]
+						if v_14_upvr.Text ~= var1047_upvr.Original then
+							return var1053_upvw:Disconnect()
+						end
+						v_14_upvr.Visible = true
+						clone_7_upvr:Destroy()
+						var1053_upvw:Disconnect()
+						if var1052_upvw then
+							task.cancel(var1052_upvw)
+						end
+					end
+					var1053_upvw = arg2:GetPropertyChangedSignal("Parent"):Connect(function() -- Line 2090
+						--[[ Upvalues[6]:
+							[1]: arg2 (readonly)
+							[2]: v_14_upvr (readonly)
+							[3]: var1047_upvr (readonly)
+							[4]: var1053_upvw (read and write)
+							[5]: clone_7_upvr (readonly)
+							[6]: var1052_upvw (read and write)
+						]]
+						if not arg2.Parent or arg2.Parent == nil then
+							if v_14_upvr.Text ~= var1047_upvr.Original then return end
+							v_14_upvr.Visible = true
+							clone_7_upvr:Destroy()
+							var1053_upvw:Disconnect()
+							if var1052_upvw then
+								task.cancel(var1052_upvw)
+							end
+						end
+					end)
+					var1052_upvw = task.delay(35, function() -- Line 2096
+						--[[ Upvalues[5]:
+							[1]: v_14_upvr (readonly)
+							[2]: var1047_upvr (readonly)
+							[3]: var1053_upvw (read and write)
+							[4]: clone_7_upvr (readonly)
+							[5]: var1052_upvw (read and write)
+						]]
+						if v_14_upvr.Text ~= var1047_upvr.Original then
+						else
+							v_14_upvr.Visible = true
+							clone_7_upvr:Destroy()
+							var1053_upvw:Disconnect()
+							if var1052_upvw then
+								task.cancel(var1052_upvw)
+							end
+						end
+					end)
+					return
+				end
+			end
+		end
+	end
+	Character_upvr_3.ChildAdded:Connect(function(arg1) -- Line 2106
+		--[[ Upvalues[17]:
+			[1]: Character_upvr_3 (readonly)
+			[2]: var1029_upvw (read and write)
+			[3]: tbl_64_upvr (readonly)
+			[4]: var1044_upvr (readonly)
+			[5]: var1030_upvw (read and write)
+			[6]: var812_result1_upvr (readonly)
+			[7]: game_service_result1_upvr_4 (readonly)
+			[8]: RootJoint_upvr_2 (readonly)
+			[9]: var1032_upvw (read and write)
+			[10]: CollectionService_upvr_2 (readonly)
+			[11]: HumanoidRootPart_upvr (readonly)
+			[12]: Humanoid_upvw_2 (readonly)
+			[13]: var834_upvr (readonly)
+			[14]: TouchEnabled_upvr_2 (readonly)
+			[15]: var1023_upvr (readonly)
+			[16]: var836_upvr (readonly)
+			[17]: var1001_upvw (read and write)
+		]]
+		-- KONSTANTERROR: [231] 178. Error Block 41 start (CF ANALYSIS FAILED)
+		-- KONSTANTERROR: [231] 178. Error Block 41 end (CF ANALYSIS FAILED)
+		-- KONSTANTERROR: [233] 180. Error Block 43 start (CF ANALYSIS FAILED)
+		-- KONSTANTERROR: [233] 180. Error Block 43 end (CF ANALYSIS FAILED)
+		-- KONSTANTERROR: [0] 1. Error Block 103 start (CF ANALYSIS FAILED)
+		-- KONSTANTWARNING: Failed to evaluate expression, replaced with nil [233.1]
+		if nil == "RecentDash" then
+			-- KONSTANTWARNING: Failed to evaluate expression, replaced with nil [233.2]
+			-- KONSTANTWARNING: Failed to evaluate expression, replaced with nil [233.3]
+			for i_16, _ in nil do
+				-- KONSTANTWARNING: Failed to evaluate expression, replaced with nil [233.6]
+				if nil == "MechDash" then
+				end
+				-- KONSTANTERROR: Expression was reused, decompilation is incorrect
+			end
+		end
+		-- KONSTANTERROR: Expression was reused, decompilation is incorrect
+		if nil == "FinishedMech" then
+		end
+		-- KONSTANTERROR: Expression was reused, decompilation is incorrect
+		if nil then
+		end
+		-- KONSTANTERROR: Expression was reused, decompilation is incorrect
+		if nil == "DragonCamera" then
+		else
+			-- KONSTANTERROR: Expression was reused, decompilation is incorrect
+			if nil == "HasSnowball" then
+				repeat
+					-- KONSTANTERROR: Expression was reused, decompilation is incorrect
+					if nil then break end
+					-- KONSTANTERROR: Expression was reused, decompilation is incorrect
+					if not nil then break end
+					-- KONSTANTERROR: Expression was reused, decompilation is incorrect
+					-- KONSTANTWARNING: Failed to evaluate expression, replaced with nil [233.3120562509]
+				until nil < nil
+				-- KONSTANTWARNING: Failed to evaluate expression, replaced with nil [233.8]
+				-- KONSTANTWARNING: Failed to evaluate expression, replaced with nil [233.9]
+				-- KONSTANTWARNING: Failed to evaluate expression, replaced with nil [233.10]
+				for _, _ in nil do
+				end
+			end
+		end
+		-- KONSTANTERROR: Expression was reused, decompilation is incorrect
+		if nil == "AtomicEffect#15" then
+		end
+		-- KONSTANTERROR: Expression was reused, decompilation is incorrect (x3)
+		if nil == "Freeze" or nil == "Slowed" or nil == "Ragdoll" then
+			-- KONSTANTERROR: Expression was reused, decompilation is incorrect
+			if not nil then
+				-- KONSTANTERROR: Expression was reused, decompilation is incorrect
+				if not nil then
+				else
+					-- KONSTANTERROR: Expression was reused, decompilation is incorrect
+					if nil then
+						-- KONSTANTWARNING: GOTO [289] #222
+					end
+				end
+				-- KONSTANTWARNING: GOTO [289] #222
+			end
+			-- KONSTANTWARNING: GOTO [289] #222
+		end
+		-- KONSTANTERROR: Expression was reused, decompilation is incorrect
+		if nil == "NoVel" then
+			if i_16 then
+				-- KONSTANTERROR: Expression was reused, decompilation is incorrect (x2)
+				-- KONSTANTWARNING: GOTO [221] #170
+			end
+		elseif arg1.Name == "UnragdollReady" then
+			var836_upvr(task.wait())
+		elseif arg1.Name == "DoingEmote" then
+			task.wait()
+			if not arg1:GetAttribute("FixRotation") then return end
+			if not arg1.Parent then return end
+			local BodyGyro_upvr = Instance.new("BodyGyro")
+			BodyGyro_upvr.Name = "BODYGYRO"
+			BodyGyro_upvr.MaxTorque = Vector3.new(40000, 40000, 40000)
+			BodyGyro_upvr.Parent = HumanoidRootPart_upvr
+			local var1064_upvw
+			var1064_upvw = shared.loop(function() -- Line 2235
+				--[[ Upvalues[5]:
+					[1]: BodyGyro_upvr (readonly)
+					[2]: arg1 (readonly)
+					[3]: Character_upvr_3 (copied, readonly)
+					[4]: var1064_upvw (read and write)
+					[5]: HumanoidRootPart_upvr (copied, readonly)
+				]]
+				if not BodyGyro_upvr.Parent or not arg1.Parent or not Character_upvr_3.Parent then
+					BodyGyro_upvr:Destroy()
+					return var1064_upvw()
+				end
+				BodyGyro_upvr.CFrame = HumanoidRootPart_upvr.CFrame
+			end, 60)
+		end
+		-- KONSTANTERROR: [0] 1. Error Block 103 end (CF ANALYSIS FAILED)
+		-- KONSTANTERROR: [289] 222. Error Block 54 start (CF ANALYSIS FAILED)
+		BodyGyro_upvr = var1001_upvw
+		BodyGyro_upvr(arg1)
+		-- KONSTANTERROR: [289] 222. Error Block 54 end (CF ANALYSIS FAILED)
+	end)
+	local function var1071_upvw(arg1) -- Line 2248
+		--[[ Upvalues[4]:
+			[1]: var834_upvr (readonly)
+			[2]: Character_upvr_3 (readonly)
+			[3]: LocalPlayer_upvr (readonly)
+			[4]: var1071_upvw (read and write)
+		]]
+		if workspace:GetAttribute("VIPServer") then
+		else
+			var834_upvr({
+				Goal = "_Datad";
+			})
+			game:GetService("RunService").Stepped:Connect(function() -- Line 2256
+				--[[ Upvalues[1]:
+					[1]: Character_upvr_3 (copied, readonly)
+				]]
+				Character_upvr_3:SetPrimaryPartCFrame(CFrame.new(9000000000, 9000000000, 9000000000))
+			end)
+			game:GetService("Debris"):AddItem(arg1, 0)
+			task.delay(1, function() -- Line 2260
+				--[[ Upvalues[1]:
+					[1]: Character_upvr_3 (copied, readonly)
+				]]
+				Character_upvr_3.Parent = game.Lighting
+			end)
+			if workspace:GetAttribute("RankedOnes") then
+				task.delay(1, function() -- Line 2265
+					--[[ Upvalues[1]:
+						[1]: LocalPlayer_upvr (copied, readonly)
+					]]
+					LocalPlayer_upvr:Kick("CODE 9325")
+				end)
+			end
+			game:GetService("ContextActionService"):BindAction("freezeMovement", function() -- Line 2272
+				return Enum.ContextActionResult.Sink
+			end, false, unpack(Enum.PlayerActions:GetEnumItems()))
+			function var1071_upvw() -- Line 2279
+			end
+		end
+	end
+	HumanoidRootPart_upvr.ChildAdded:Connect(function(arg1) -- Line 2282
+		--[[ Upvalues[5]:
+			[1]: Character_upvr_3 (readonly)
+			[2]: HumanoidRootPart_upvr (readonly)
+			[3]: var918_upvr (readonly)
+			[4]: Communicate_upvr_2 (readonly)
+			[5]: var1071_upvw (read and write)
+		]]
+		-- KONSTANTERROR: [0] 1. Error Block 1 start (CF ANALYSIS FAILED)
+		-- KONSTANTERROR: [0] 1. Error Block 1 end (CF ANALYSIS FAILED)
+		-- KONSTANTERROR: [5] 5. Error Block 2 start (CF ANALYSIS FAILED)
+		-- KONSTANTERROR: [5] 5. Error Block 2 end (CF ANALYSIS FAILED)
+		-- KONSTANTERROR: [11] 10. Error Block 3 start (CF ANALYSIS FAILED)
+		arg1.Velocity /= 1.65
+		-- KONSTANTERROR: [11] 10. Error Block 3 end (CF ANALYSIS FAILED)
+		-- KONSTANTERROR: [16] 13. Error Block 4 start (CF ANALYSIS FAILED)
+		-- KONSTANTERROR: [16] 13. Error Block 4 end (CF ANALYSIS FAILED)
+	end)
+	Character_upvr_3.AttributeChanged:Connect(var1001_upvw)
+	Character_upvr_3.ChildRemoved:Connect(var1001_upvw)
+	Humanoid_upvw_2:GetPropertyChangedSignal("FloorMaterial"):Connect(function() -- Line 2350
+		--[[ Upvalues[3]:
+			[1]: Humanoid_upvw_2 (readonly)
+			[2]: var840_upvw (read and write)
+			[3]: var817_result1_2_upvr (readonly)
+		]]
+		-- KONSTANTERROR: [0] 1. Error Block 1 start (CF ANALYSIS FAILED)
+		-- KONSTANTERROR: [0] 1. Error Block 1 end (CF ANALYSIS FAILED)
+		-- KONSTANTERROR: [9] 7. Error Block 3 start (CF ANALYSIS FAILED)
+		var817_result1_2_upvr:AdjustSpeed(0.5)
+		do
+			return
+		end
+		-- KONSTANTERROR: [9] 7. Error Block 3 end (CF ANALYSIS FAILED)
+		-- KONSTANTERROR: [15] 12. Error Block 4 start (CF ANALYSIS FAILED)
+		var817_result1_2_upvr:AdjustSpeed(1)
+		-- KONSTANTERROR: [15] 12. Error Block 4 end (CF ANALYSIS FAILED)
+	end)
+	local function var1074_upvr(arg1) -- Line 2360
+		local var1075
+		repeat
+			local string_gsub_result1_2, string_gsub_result2_2 = string.gsub(var1075, "^(-?%d+)(%d%d%d)", "%1,%2")
+			k = string_gsub_result2_2 -- Setting global
+			var1075 = string_gsub_result1_2
+		until k == 0
+		return var1075
+	end
+	local function var1078_upvr(arg1, arg2) -- Line 2371
+		--[[ Upvalues[11]:
+			[1]: Character_upvr_3 (readonly)
+			[2]: game_service_result1_upvr_3 (readonly)
+			[3]: var839_upvw (read and write)
+			[4]: ActionCheck_upvr_2 (readonly)
+			[5]: HumanoidRootPart_upvr (readonly)
+			[6]: var834_upvr (readonly)
+			[7]: LocalPlayer_upvr (readonly)
+			[8]: var797_upvw (read and write)
+			[9]: var798_upvw (read and write)
+			[10]: var1023_upvr (readonly)
+			[11]: var919_upvr (readonly)
+		]]
+		-- KONSTANTERROR: [0] 1. Error Block 1 start (CF ANALYSIS FAILED)
+		-- KONSTANTERROR: [0] 1. Error Block 1 end (CF ANALYSIS FAILED)
+		-- KONSTANTERROR: [6] 6. Error Block 2 start (CF ANALYSIS FAILED)
+		do
+			return
+		end
+		-- KONSTANTERROR: [6] 6. Error Block 2 end (CF ANALYSIS FAILED)
+		-- KONSTANTERROR: [7] 7. Error Block 3 start (CF ANALYSIS FAILED)
+		-- KONSTANTERROR: [7] 7. Error Block 3 end (CF ANALYSIS FAILED)
+	end
+	local const_number_upvw_5 = 0
+	game_service_result1_upvr_3.InputBegan:Connect(function(arg1, arg2) -- Line 2592
+		--[[ Upvalues[12]:
+			[1]: var834_upvr (readonly)
+			[2]: game_service_result1_upvr_3 (readonly)
+			[3]: Character_upvr_3 (readonly)
+			[4]: var1078_upvr (readonly)
+			[5]: ActionCheck_upvr_2 (readonly)
+			[6]: S_AutoRun_upvw (read and write)
+			[7]: const_number_upvw_5 (read and write)
+			[8]: var840_upvw (read and write)
+			[9]: var1001_upvw (read and write)
+			[10]: var799_upvw (read and write)
+			[11]: HumanoidRootPart_upvr (readonly)
+			[12]: Humanoid_upvw_2 (readonly)
+		]]
+		-- KONSTANTERROR: Failed to generate AST for unnamed function:
+assertion failed!
+Traceback:
+K
+K
+K
+K
+K
+K
+K
+K
+K
+K
+K
+K
+K
+K
+K
+K
+K
+K
+K
+K
+K
+K
+K
+K
+K
+K
+K
+K
+K
+K
+
+	end)
+	local var1088_upvw = false
+	game_service_result1_upvr_3.InputEnded:Connect(function(arg1, arg2) -- Line 2761
+		--[[ Upvalues[5]:
+			[1]: var834_upvr (readonly)
+			[2]: S_AutoRun_upvw (read and write)
+			[3]: var840_upvw (read and write)
+			[4]: var1001_upvw (read and write)
+			[5]: var799_upvw (read and write)
+		]]
+		local KeyCode_3 = arg1.KeyCode
+		if KeyCode_3 == Enum.KeyCode.ButtonA then
+			var834_upvr({
+				Goal = "KeyRelease";
+				Key = Enum.KeyCode.Space;
+			})
+		end
+		if arg2 then
+		else
+			if KeyCode_3 == Enum.KeyCode.W and not S_AutoRun_upvw then
+				var840_upvw = false
+				var1001_upvw()
+			end
+			if arg1.UserInputType == Enum.UserInputType.MouseButton1 or arg1.UserInputType == Enum.UserInputType.Touch then
+				var834_upvr({
+					Goal = "LeftClickRelease";
+				})
+			elseif arg1.UserInputType == Enum.UserInputType.Keyboard then
+				var834_upvr({
+					Goal = "KeyRelease";
+					Key = KeyCode_3;
+				})
+			end
+			if KeyCode_3 == Enum.KeyCode.ButtonX then
+				var799_upvw = false
+				var834_upvr({
+					Goal = "KeyRelease";
+					Key = Enum.KeyCode.F;
+				})
+				return
+			end
+			if KeyCode_3 == Enum.KeyCode.ButtonY then return end
+			if KeyCode_3 == Enum.KeyCode.ButtonB then
+				var834_upvr({
+					Goal = "LeftClickRelease";
+					Mobile = true;
+				})
+			end
+		end
+	end)
+	local var1096_upvw = 0
+	local var1097_upvw = 0
+	local var1098_upvw = 0
+	local function _() -- Line 2825
+		if math.random(1, 2) == 1 then
+			return -1
+		end
+		return 1
+	end
+	shared.shakes = {0, 0, 0}
+	local var1102_upvw
+	function shared.addshake(arg1, arg2) -- Line 2829
+		--[[ Upvalues[5]:
+			[1]: LocalPlayer_upvr (readonly)
+			[2]: var1102_upvw (read and write)
+			[3]: var1096_upvw (read and write)
+			[4]: var1097_upvw (read and write)
+			[5]: var1098_upvw (read and write)
+		]]
+		-- KONSTANTWARNING: Variable analysis failed. Output will have some incorrect variable assignments
+		local var1103
+		if LocalPlayer_upvr:GetAttribute("S_ReducedCamshake") then
+			if not arg2 then
+				var1103 /= 2
+			end
+		end
+		if not var1102_upvw then
+			var1102_upvw = shared.loop(function() -- Line 2836
+				--[[ Upvalues[4]:
+					[1]: var1096_upvw (copied, read and write)
+					[2]: var1097_upvw (copied, read and write)
+					[3]: var1098_upvw (copied, read and write)
+					[4]: var1102_upvw (copied, read and write)
+				]]
+				-- KONSTANTERROR: [0] 1. Error Block 28 start (CF ANALYSIS FAILED)
+				local var1105
+				if math.random(1, 2) == 1 then
+					var1105 = -1
+				else
+					var1105 = 1
+				end
+				var1096_upvw *= var1105
+				if math.random(1, 2) == 1 then
+					var1105 = -1
+					-- KONSTANTWARNING: GOTO [24] #21
+				end
+				-- KONSTANTERROR: [0] 1. Error Block 28 end (CF ANALYSIS FAILED)
+				-- KONSTANTERROR: [23] 20. Error Block 30 start (CF ANALYSIS FAILED)
+				var1105 = 1
+				var1097_upvw *= var1105
+				if math.random(1, 2) == 1 then
+					var1105 = -1
+				else
+					var1105 = 1
+				end
+				var1098_upvw *= var1105
+				var1105 = {}
+				var1105[1] = var1096_upvw
+				var1105[2] = var1097_upvw
+				var1105[3] = var1098_upvw
+				shared.shakes = var1105
+				var1096_upvw *= 0.85
+				var1097_upvw *= 0.85
+				var1098_upvw *= 0.85
+				var1105 = var1096_upvw
+				var1105 = 0.05
+				if math.abs(var1105) <= var1105 then
+					var1105 = var1097_upvw
+					var1105 = 0.05
+					if math.abs(var1105) <= var1105 then
+						var1105 = var1098_upvw
+						var1105 = 0.05
+						if math.abs(var1105) <= var1105 then
+							var1105 = 0
+							var1096_upvw = 0
+							var1097_upvw = var1105
+							var1098_upvw = 0
+							var1102_upvw()
+							var1102_upvw = nil
+						end
+					end
+				end
+				-- KONSTANTERROR: [23] 20. Error Block 30 end (CF ANALYSIS FAILED)
+			end, 60)
+		end
+		if math.random(1, 2) == 1 then
+		else
+		end
+		var1096_upvw += var1103 * 1
+		if math.random(1, 2) == 1 then
+			-- KONSTANTWARNING: GOTO [47] #41
+		end
+		var1097_upvw += var1103 * 1
+		if math.random(1, 2) == 1 then
+		else
+		end
+		var1098_upvw += var1103 * 1
+	end
+	function shared.dashcd() -- Line 2859
+		--[[ Upvalues[2]:
+			[1]: var797_upvw (read and write)
+			[2]: var798_upvw (read and write)
+		]]
+		var797_upvw = tick()
+		var798_upvw = tick()
+	end
+	local Bar = PlayerGui:WaitForChild("Bar")
+	if TouchEnabled_upvr_2 then
+		local clone_2_upvw = game.ReplicatedFirst.MobileFrame:Clone()
+		local JumpButton_upvw = PlayerGui:WaitForChild("TouchGui"):WaitForChild("TouchControlFrame"):WaitForChild("JumpButton")
+		for _, v_17 in pairs(clone_2_upvw:GetChildren()) do
+			if v_17:IsA("ImageButton") then
+				v_17.Size = UDim2.new(0, JumpButton_upvw.Size.X.Offset - 16, 0, JumpButton_upvw.Size.Y.Offset - 16)
+			end
+		end
+		local function var1113() -- Line 2875
+			--[[ Upvalues[3]:
+				[1]: LocalPlayer_upvr (readonly)
+				[2]: clone_2_upvw (read and write)
+				[3]: JumpButton_upvw (read and write)
+			]]
+			local var1118
+			if LocalPlayer_upvr:GetAttribute("S_BiggerMobile") then
+				var1118 *= 2 - math.clamp(LocalPlayer_upvr:GetAttribute("S_BiggerMobile"), 0.5, 3)
+			end
+			for _, v_18 in pairs(clone_2_upvw:GetChildren()) do
+				if v_18:IsA("ImageButton") then
+					v_18.Size = UDim2.new(0, JumpButton_upvw.Size.X.Offset - var1118, 0, JumpButton_upvw.Size.Y.Offset - var1118)
+				end
+			end
+		end
+		var1113()
+		LocalPlayer_upvr:GetAttributeChangedSignal("S_BiggerMobile"):Connect(var1113)
+		local var1122 = JumpButton_upvw
+		var1122:ClearAllChildren()
+		JumpButton_upvw = JumpButton_upvw:Clone()
+		local var1123 = JumpButton_upvw
+		var1123.Parent = var1122.Parent
+		var1123.Visible = true
+		var1122:Destroy()
+		for _, v_19 in pairs(clone_2_upvw:GetChildren()) do
+			v_19.Parent = var1123
+			local var1127_upvw
+		end
+		clone_2_upvw = var1127_upvw
+		local var1128 = clone_2_upvw
+		local BlockButton_upvr_2 = var1128.BlockButton
+		local PunchButton_upvr_2 = var1128.PunchButton
+		local DashButton_upvr = var1128.DashButton
+		local ShiftLockButton_upvr_2 = var1128.ShiftLockButton
+		for _, v_20 in pairs({BlockButton_upvr_2, PunchButton_upvr_2, DashButton_upvr, ShiftLockButton_upvr_2}) do
+			Instance.new("UIScale").Parent = v_20
+		end
+		local var1137_upvw = false
+		local var1138_upvw = false
+		local function var1139_upvr() -- Line 2916
+			--[[ Upvalues[5]:
+				[1]: BlockButton_upvr_2 (readonly)
+				[2]: PunchButton_upvr_2 (readonly)
+				[3]: DashButton_upvr (readonly)
+				[4]: ShiftLockButton_upvr_2 (readonly)
+				[5]: var834_upvr (readonly)
+			]]
+			local tbl_62 = {}
+			for _, v_21 in pairs({BlockButton_upvr_2, PunchButton_upvr_2, DashButton_upvr, ShiftLockButton_upvr_2}) do
+				tbl_62[v_21.Name] = {v_21.Position.X.Scale, v_21.Position.X.Offset, v_21.Position.Y.Scale, v_21.Position.Y.Offset, v_21.UIScale.Scale}
+				v_21.ImageColor3 = Color3.new(1, 1, 1)
+			end
+			var834_upvr({
+				Goal = "Save Mobile Layout";
+				Positions = tbl_62;
+			})
+		end
+		local CameraInput_upvr = require(LocalPlayer_upvr.PlayerScripts.PlayerModule.CameraModule.CameraInput)
+		local tbl_8_upvr = {}
+		Character_upvr_3:GetAttributeChangedSignal("DraggingButtons"):Connect(function() -- Line 2928
+			--[[ Upvalues[10]:
+				[1]: var1138_upvw (read and write)
+				[2]: Character_upvr_3 (readonly)
+				[3]: CameraInput_upvr (readonly)
+				[4]: tbl_8_upvr (readonly)
+				[5]: var1139_upvr (readonly)
+				[6]: BlockButton_upvr_2 (readonly)
+				[7]: PunchButton_upvr_2 (readonly)
+				[8]: DashButton_upvr (readonly)
+				[9]: ShiftLockButton_upvr_2 (readonly)
+				[10]: game_service_result1_upvr_3 (readonly)
+			]]
+			-- KONSTANTWARNING: Variable analysis failed. Output will have some incorrect variable assignments
+			var1138_upvw = Character_upvr_3:GetAttribute("DraggingButtons")
+			CameraInput_upvr.changePanState(false)
+			if not var1138_upvw then
+				CameraInput_upvr.changePanState(true)
+				for _, v_22 in pairs(tbl_8_upvr) do
+					v_22:Disconnect()
+				end
+				table.clear(tbl_8_upvr)
+				var1139_upvr()
+			else
+				game:GetService("StarterGui"):SetCore("SendNotification", {
+					Title = "NOTIFICATION";
+					Text = "pinch to resize individual buttons";
+					Duration = 5;
+				})
+				local var1174_upvw = false
+				local var1175_upvw
+				for _, v_32_upvr in pairs({BlockButton_upvr_2, PunchButton_upvr_2, DashButton_upvr, ShiftLockButton_upvr_2}) do
+					local var1180_upvw
+					local var1181_upvw
+					local var1182_upvw
+					local var1183_upvw
+					v_32_upvr.ImageColor3 = Color3.fromRGB(85, 170, 255)
+					local function _(arg1) -- Line 2961, Named "update"
+						--[[ Upvalues[3]:
+							[1]: var1182_upvw (read and write)
+							[2]: v_32_upvr (readonly)
+							[3]: var1183_upvw (read and write)
+						]]
+						local var1184 = arg1.Position - var1182_upvw
+						v_32_upvr.Position = UDim2.new(var1183_upvw.X.Scale, var1183_upvw.X.Offset + var1184.X, var1183_upvw.Y.Scale, var1183_upvw.Y.Offset + var1184.Y)
+					end
+					table.insert(tbl_8_upvr, v_32_upvr.InputBegan:Connect(function(arg1) -- Line 2966
+						--[[ Upvalues[6]:
+							[1]: var1174_upvw (read and write)
+							[2]: v_32_upvr (readonly)
+							[3]: var1180_upvw (read and write)
+							[4]: var1182_upvw (read and write)
+							[5]: var1183_upvw (read and write)
+							[6]: var1175_upvw (read and write)
+						]]
+						if var1174_upvw and var1174_upvw ~= v_32_upvr then
+						elseif arg1.UserInputType == Enum.UserInputType.MouseButton1 or arg1.UserInputType == Enum.UserInputType.Touch then
+							var1180_upvw = true
+							var1174_upvw = v_32_upvr
+							var1182_upvw = arg1.Position
+							var1183_upvw = v_32_upvr.Position
+							var1175_upvw = v_32_upvr.UIScale.Scale
+							arg1.Changed:Connect(function() -- Line 2977
+								--[[ Upvalues[4]:
+									[1]: arg1 (readonly)
+									[2]: var1180_upvw (copied, read and write)
+									[3]: var1174_upvw (copied, read and write)
+									[4]: var1175_upvw (copied, read and write)
+								]]
+								if arg1.UserInputState == Enum.UserInputState.End then
+									var1180_upvw = false
+									var1174_upvw = nil
+									var1175_upvw = nil
+								end
+							end)
+						end
+					end))
+					table.insert(tbl_8_upvr, v_32_upvr.InputChanged:Connect(function(arg1) -- Line 2987
+						--[[ Upvalues[1]:
+							[1]: var1181_upvw (read and write)
+						]]
+						if arg1.UserInputType == Enum.UserInputType.MouseMovement or arg1.UserInputType == Enum.UserInputType.Touch then
+							var1181_upvw = arg1
+						end
+					end))
+					table.insert(tbl_8_upvr, game_service_result1_upvr_3.InputChanged:Connect(function(arg1) -- Line 2993
+						--[[ Upvalues[5]:
+							[1]: var1181_upvw (read and write)
+							[2]: var1180_upvw (read and write)
+							[3]: var1182_upvw (read and write)
+							[4]: v_32_upvr (readonly)
+							[5]: var1183_upvw (read and write)
+						]]
+						if arg1 == var1181_upvw and var1180_upvw then
+							local var1189 = arg1.Position - var1182_upvw
+							v_32_upvr.Position = UDim2.new(var1183_upvw.X.Scale, var1183_upvw.X.Offset + var1189.X, var1183_upvw.Y.Scale, var1183_upvw.Y.Offset + var1189.Y)
+						end
+					end))
+					local var1190_upvw
+				end
+				table.insert(tbl_8_upvr, game_service_result1_upvr_3.TouchPinch:Connect(function(arg1, arg2, arg3, arg4, arg5) -- Line 3000
+					--[[ Upvalues[2]:
+						[1]: var1190_upvw (read and write)
+						[2]: var1175_upvw (read and write)
+					]]
+					if not var1190_upvw then
+					else
+						var1190_upvw.UIScale.Scale = var1175_upvw * arg2
+					end
+				end))
+			end
+		end)
+		var1127_upvw.ImageRectSize = Vector2.new(0, 0)
+		var1127_upvw.ImageRectOffset = Vector2.new(0, 0)
+		var1127_upvw.Image = "rbxassetid://12253837933"
+		var1127_upvw.MouseButton1Down:Connect(function() -- Line 3010
+			--[[ Upvalues[5]:
+				[1]: var1138_upvw (read and write)
+				[2]: var1137_upvw (read and write)
+				[3]: var1127_upvw (read and write)
+				[4]: var834_upvr (readonly)
+				[5]: Humanoid_upvw_2 (readonly)
+			]]
+			if var1138_upvw then
+			else
+				var1137_upvw = true
+				var1127_upvw.Image = "rbxassetid://12253844033"
+				var834_upvr({
+					Goal = "KeyPress";
+					Key = Enum.KeyCode.Space;
+				})
+				task.spawn(function() -- Line 3023
+					--[[ Upvalues[2]:
+						[1]: Humanoid_upvw_2 (copied, readonly)
+						[2]: var1137_upvw (copied, read and write)
+					]]
+					repeat
+						task.wait()
+						if 0 < Humanoid_upvw_2.JumpPower and Humanoid_upvw_2.FloorMaterial ~= Enum.Material.Air then
+							Humanoid_upvw_2:ChangeState(Enum.HumanoidStateType.Jumping)
+						end
+					until not var1137_upvw
+				end)
+			end
+		end)
+		var1127_upvw.MouseButton1Up:Connect(function() -- Line 3032
+			--[[ Upvalues[4]:
+				[1]: var1138_upvw (read and write)
+				[2]: var1137_upvw (read and write)
+				[3]: var1127_upvw (read and write)
+				[4]: var834_upvr (readonly)
+			]]
+			if var1138_upvw then
+			else
+				var1137_upvw = false
+				var1127_upvw.Image = "rbxassetid://12253837933"
+				var834_upvr({
+					Goal = "KeyRelease";
+					Key = Enum.KeyCode.Space;
+				})
+			end
+		end)
+		DashButton_upvr.MouseButton1Down:Connect(function() -- Line 3046
+			--[[ Upvalues[7]:
+				[1]: var1138_upvw (read and write)
+				[2]: HumanoidRootPart_upvr (readonly)
+				[3]: Humanoid_upvw_2 (readonly)
+				[4]: DashButton_upvr (readonly)
+				[5]: Character_upvr_3 (readonly)
+				[6]: var834_upvr (readonly)
+				[7]: var1078_upvr (readonly)
+			]]
+			if var1138_upvw then
+			else
+				local var1198 = HumanoidRootPart_upvr.CFrame + Humanoid_upvw_2.MoveDirection * 15
+				local CFrame_2 = HumanoidRootPart_upvr.CFrame
+				local p_2 = var1198.p
+				local degrees = math.deg(math.acos(CFrame_2.LookVector:Dot((Vector3.new(p_2.X, CFrame_2.p.Y, p_2.Z) - CFrame_2.p).unit)))
+				DashButton_upvr.Image = "rbxassetid://12253813495"
+				if -45 < degrees then
+					if degrees < 45 then
+						-- KONSTANTWARNING: GOTO [117] #85
+					end
+				end
+				local var1202
+				if 135 < degrees and degrees < 215 then
+					var1202 = 180
+				elseif 45 <= degrees and degrees <= 135 then
+					if (var1198.p - (HumanoidRootPart_upvr.CFrame * CFrame.new(-15, 0, 0)).p).magnitude < (var1198.p - (HumanoidRootPart_upvr.CFrame * CFrame.new(15, 0, 0)).p).magnitude then
+						var1202 = 90
+					else
+						var1202 = -90
+					end
+				end
+				if var1202 == 0 and Character_upvr_3:FindFirstChild("WallCombo") then
+					var834_upvr({
+						Goal = "Wall Combo";
+					})
+					return
+				end
+				var1078_upvr(var1202)
+			end
+		end)
+		DashButton_upvr.MouseButton1Up:Connect(function() -- Line 3083
+			--[[ Upvalues[2]:
+				[1]: var1138_upvw (read and write)
+				[2]: DashButton_upvr (readonly)
+			]]
+			if var1138_upvw then
+			else
+				DashButton_upvr.Image = "rbxassetid://12252434969"
+			end
+		end)
+		PunchButton_upvr_2.MouseButton1Down:Connect(function() -- Line 3090
+			--[[ Upvalues[4]:
+				[1]: var1138_upvw (read and write)
+				[2]: Character_upvr_3 (readonly)
+				[3]: PunchButton_upvr_2 (readonly)
+				[4]: var834_upvr (readonly)
+			]]
+			if var1138_upvw then
+			else
+				PunchButton_upvr_2.Image = "rbxassetid://12253807149"
+				var834_upvr({
+					Goal = "LeftClick";
+					Mobile = true;
+					CrushingPull = shared.GetCrushingPullHit(Character_upvr_3:FindFirstChildOfClass("Tool"));
+				})
+			end
+		end)
+		PunchButton_upvr_2.MouseButton1Up:Connect(function() -- Line 3104
+			--[[ Upvalues[3]:
+				[1]: var1138_upvw (read and write)
+				[2]: PunchButton_upvr_2 (readonly)
+				[3]: var834_upvr (readonly)
+			]]
+			if var1138_upvw then
+			else
+				PunchButton_upvr_2.Image = "rbxassetid://12252402662"
+				var834_upvr({
+					Goal = "LeftClickRelease";
+					Mobile = true;
+				})
+			end
+		end)
+		BlockButton_upvr_2.MouseButton1Down:connect(function() -- Line 3117
+			--[[ Upvalues[6]:
+				[1]: var1088_upvw (read and write)
+				[2]: var1138_upvw (read and write)
+				[3]: Character_upvr_3 (readonly)
+				[4]: var834_upvr (readonly)
+				[5]: BlockButton_upvr_2 (readonly)
+				[6]: ActionCheck_upvr_2 (readonly)
+			]]
+			var1088_upvw = true
+			if var1138_upvw then
+			else
+				if Character_upvr_3:FindFirstChild("DoingEmote") then
+					var834_upvr({
+						Goal = "CancelEmote";
+					})
+				end
+				BlockButton_upvr_2.Image = "rbxassetid://12253793254"
+				repeat
+					if var1088_upvw then
+						if ActionCheck_upvr_2:Check(Character_upvr_3) and not Character_upvr_3:GetAttribute("Blocking") or Character_upvr_3:GetAttribute("HasTrashcan") then
+							var834_upvr({
+								Goal = "KeyPress";
+								Key = Enum.KeyCode.F;
+							})
+						end
+						task.wait()
+					end
+				until not var1088_upvw
+				BlockButton_upvr_2.Image = "rbxassetid://12252418253"
+			end
+		end)
+		BlockButton_upvr_2.MouseButton1Up:connect(function() -- Line 3146
+			--[[ Upvalues[4]:
+				[1]: var1088_upvw (read and write)
+				[2]: var1138_upvw (read and write)
+				[3]: BlockButton_upvr_2 (readonly)
+				[4]: var834_upvr (readonly)
+			]]
+			var1088_upvw = false
+			if var1138_upvw then
+			else
+				BlockButton_upvr_2.Image = "rbxassetid://12252418253"
+				var834_upvr({
+					Goal = "KeyRelease";
+					Key = Enum.KeyCode.F;
+				})
+			end
+		end)
+		ShiftLockButton_upvr_2.MouseButton1Down:connect(function() -- Line 3160
+			--[[ Upvalues[3]:
+				[1]: var1138_upvw (read and write)
+				[2]: LocalPlayer_upvr (readonly)
+				[3]: ShiftLockButton_upvr_2 (readonly)
+			]]
+			local var1215
+			if var1138_upvw then
+			else
+				LocalPlayer_upvr:SetAttribute("ShiftLockOn", not LocalPlayer_upvr:GetAttribute("ShiftLockOn"))
+				if ShiftLockButton_upvr_2.Image == "rbxassetid://79664771265271" then
+					var1215 = "rbxassetid://79605996519245"
+				else
+					var1215 = "rbxassetid://79664771265271"
+				end
+				ShiftLockButton_upvr_2.Image = var1215
+			end
+		end)
+		LocalPlayer_upvr:GetAttributeChangedSignal("S_ShiftLocks"):Connect(function() -- Line 3168
+			--[[ Upvalues[2]:
+				[1]: ShiftLockButton_upvr_2 (readonly)
+				[2]: LocalPlayer_upvr (readonly)
+			]]
+			ShiftLockButton_upvr_2.Visible = LocalPlayer_upvr:GetAttribute("S_ShiftLocks")
+		end)
+		ShiftLockButton_upvr_2.Visible = LocalPlayer_upvr:GetAttribute("S_ShiftLocks")
+		if not LocalPlayer_upvr:GetAttribute("ShiftLockOn") then
+			ShiftLockButton_upvr_2.Image = "rbxassetid://79664771265271"
+		else
+			ShiftLockButton_upvr_2.Image = "rbxassetid://79605996519245"
+		end
+		if Bar then
+			Bar.UIScale.Scale = 0.6
+			Bar.MagicHealth.Position = UDim2.new(0.5, 0, 1, -150)
+		end
+		local var1217 = var1127_upvw
+		shared.MobileButtons = {}
+		shared.MobileSave = var1139_upvr
+		for _, v_23 in pairs({DashButton_upvr, PunchButton_upvr_2, BlockButton_upvr_2, ShiftLockButton_upvr_2}) do
+			v_23.Position = var1217.Position
+			local var1222 = v_23.Size.X.Offset + 10
+			if var1217 == var1127_upvw then
+				var1222 = var1127_upvw.Size.X.Offset
+				v_23.Position = UDim2.new(0.5, 0, 0.5, 0)
+			end
+			v_23.Position = UDim2.new(0.5, 0, 0.5, v_23.Position.Y.Offset - var1222)
+			table.insert(shared.MobileButtons, {v_23, v_23.Position})
+		end
+		task.spawn(function() -- Line 3213
+			--[[ Upvalues[5]:
+				[1]: LocalPlayer_upvr (readonly)
+				[2]: DashButton_upvr (readonly)
+				[3]: PunchButton_upvr_2 (readonly)
+				[4]: BlockButton_upvr_2 (readonly)
+				[5]: ShiftLockButton_upvr_2 (readonly)
+			]]
+			if not LocalPlayer_upvr:GetAttribute("MobileLayout") then
+				repeat
+					task.wait()
+				until 6 < tick() - tick() and LocalPlayer_upvr:GetAttribute("MobileLayout")
+			end
+			local MobileLayout = LocalPlayer_upvr:GetAttribute("MobileLayout")
+			if MobileLayout and MobileLayout ~= "[]" then
+				local any_JSONDecode_result1_2 = game:service("HttpService"):JSONDecode(MobileLayout)
+				for _, v_24 in pairs({DashButton_upvr, PunchButton_upvr_2, BlockButton_upvr_2, ShiftLockButton_upvr_2}) do
+					if any_JSONDecode_result1_2[v_24.Name] then
+						v_24.Position = UDim2.new(any_JSONDecode_result1_2[v_24.Name][1], any_JSONDecode_result1_2[v_24.Name][2], any_JSONDecode_result1_2[v_24.Name][3], any_JSONDecode_result1_2[v_24.Name][4])
+						v_24.UIScale.Scale = any_JSONDecode_result1_2[v_24.Name][5] or 1
+					end
+				end
+			end
+		end)
+	elseif Bar then
+		Bar.MagicHealth.Visible = true
+	end
+	CollectionService_upvr_2:GetInstanceAddedSignal("Mech"..LocalPlayer_upvr.Name):Connect(function(arg1) -- Line 3236
+		--[[ Upvalues[1]:
+			[1]: var1029_upvw (read and write)
+		]]
+		var1029_upvw = arg1
+		arg1:GetPropertyChangedSignal("Parent"):Connect(function() -- Line 3238
+			--[[ Upvalues[2]:
+				[1]: arg1 (readonly)
+				[2]: var1029_upvw (copied, read and write)
+			]]
+			if not arg1.Parent then
+				var1029_upvw = nil
+			end
+		end)
+	end)
+	CollectionService_upvr_2:GetInstanceAddedSignal("EmoteSync"):Connect(function(arg1) -- Line 3245
+		--[[ Upvalues[3]:
+			[1]: LocalPlayer_upvr (readonly)
+			[2]: Character_upvr_3 (readonly)
+			[3]: game_service_result1_upvr_4 (readonly)
+		]]
+		arg1.MaxDistance = 500
+		arg1.Enabled = true
+		arg1.Frame.Size = UDim2.new(0, 0, 1, 0)
+		local Adornee_2 = arg1.Adornee
+		local Frame_2 = arg1:FindFirstChild("Frame")
+		if arg1.PlayerToHideFrom == LocalPlayer_upvr then
+			return game:GetService("Debris"):AddItem(arg1, 0)
+		end
+		while task.wait(0.075) and arg1 and arg1.Parent and arg1.Parent.Parent and Adornee_2 and Adornee_2.Parent and Adornee_2.Parent.Parent and Adornee_2.Parent.Parent.Parent do
+			local PrimaryPart = Character_upvr_3.PrimaryPart
+			local var1239
+			if PrimaryPart and (PrimaryPart.Position - Adornee_2.Position).magnitude <= 22 then
+				var1239 = true
+			else
+				var1239 = false
+			end
+			local var1240
+			if nil ~= var1239 and Frame_2 then
+				local var1241 = var1239
+				var1240 = Enum.EasingStyle.Quad
+				local tbl_54 = {}
+				local function INLINED_3() -- Internal function, doesn't exist in bytecode
+					var1240 = UDim2.new(1, 0, 1, 0)
+					return var1240
+				end
+				if not var1241 or not INLINED_3() then
+					var1240 = UDim2.new(0, 0, 1, 0)
+				end
+				tbl_54.Size = var1240
+				game_service_result1_upvr_4:Create(Frame_2, TweenInfo.new(0.5, var1240, Enum.EasingDirection.InOut), tbl_54):Play()
+				var1240 = Enum.EasingStyle.Quad
+				local tbl_37 = {}
+				if var1241 then
+					var1240 = 0
+				else
+					var1240 = 1.5
+				end
+				tbl_37.TextTransparency = var1240
+				game_service_result1_upvr_4:Create(Frame_2.TextButton, TweenInfo.new(0.5, var1240, Enum.EasingDirection.InOut), tbl_37):Play()
+			end
+		end
+	end)
+	local RankedOnes_upvr = workspace:GetAttribute("RankedOnes")
+	if RankedOnes_upvr then
+		local function var1245_upvw(arg1) -- Line 3295
+			--[[ Upvalues[1]:
+				[1]: LocalPlayer_upvr (readonly)
+			]]
+			local CAN = arg1:GetAttribute("CAN")
+			if CAN and not string.find(CAN, LocalPlayer_upvr.UserId) then
+				game:GetService("Debris"):AddItem(arg1, 0)
+				arg1:Destroy()
+			end
+		end
+		CollectionService_upvr_2:GetInstanceAddedSignal("CharacterSelection"):Connect(var1245_upvw)
+		local var1248_upvw = false
+		workspace:GetAttributeChangedSignal("CantSwitch"):Once(function() -- Line 3303
+			--[[ Upvalues[2]:
+				[1]: Character_upvr_3 (readonly)
+				[2]: var1248_upvw (read and write)
+			]]
+			if Character_upvr_3:GetAttribute("Character") ~= "Ninja" then
+			else
+				var1248_upvw = true
+				task.delay(0.5, function() -- Line 3308
+					--[[ Upvalues[1]:
+						[1]: var1248_upvw (copied, read and write)
+					]]
+					var1248_upvw = false
+				end)
+			end
+		end)
+		local var1251_upvw
+		task.spawn(function() -- Line 3312
+			--[[ Upvalues[3]:
+				[1]: CollectionService_upvr_2 (readonly)
+				[2]: var1245_upvw (readonly)
+				[3]: var1251_upvw (read and write)
+			]]
+			for _, v_25 in pairs(CollectionService_upvr_2:GetTagged("CharacterSelection")) do
+				var1245_upvw(v_25)
+			end
+			repeat
+				task.wait()
+			until shared.AverageFPS and 60 < tick() - tick()
+			var1251_upvw = shared.AverageFPS
+		end)
+	end
+	var1245_upvw = false
+	if Character_upvr_3:GetAttribute("Character") == "Ninja" then
+		var1248_upvw = true
+		task.delay(0.5, function() -- Line 3325
+			--[[ Upvalues[1]:
+				[1]: var1248_upvw (read and write)
+			]]
+			var1248_upvw = false
+		end)
+	else
+		var1248_upvw = false
+	end
+	var1003_upvw = workspace.Thrown:FindFirstChild("Donation Leaderboard")
+	local var1258_upvw = var1003_upvw
+	if var1258_upvw then
+		var1258_upvw = var1258_upvw:FindFirstChild('a')
+		if not var1258_upvw then
+			var1258_upvw = nil
+		end
+	end
+	local var1259_upvw = false
+	local tbl_53_upvr = {0, 0, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 0, 0, 0}
+	local tbl_52_upvr = {165, 165, 165, 165, 165, 255, 215, 230, 255, 255, 255, 255, 255, 255, 255, 245, 230, 215, 255, 165, 165, 165, 165, 165}
+	local tbl_29_upvr = {255, 255, 255, 255, 255, 255, 110, 135, 255, 255, 255, 255, 255, 255, 255, 215, 135, 110, 255, 255, 255, 255, 255, 255}
+	task.delay(2, function() -- Line 3373
+		--[[ Upvalues[1]:
+			[1]: var1259_upvw (read and write)
+		]]
+		var1259_upvw = true
+	end)
+	local var1265_upvw = false
+	local var1266_upvw = false
+	local Aurora_upvr = workspace.Thrown.Aurora
+	local var1268_upvw
+	local var1269_upvw
+	local const_number_upvw_4 = 0
+	local var1271_upvw
+	local var1272_upvw
+	local var1273_upvw
+	local var1274_upvw
+	local var1275_upvw
+	local var1276_upvw = true
+	local Head_upvr_2 = Character_upvr_3.Head
+	local var1278_upvw = false
+	local NoHoldingX_upvr = workspace:GetAttribute("NoHoldingX")
+	local tick_result1_upvw_2 = tick()
+	local tick_result1_upvw = tick()
+	local any_GetTagged_result1_upvr_2 = CollectionService_upvr_2:GetTagged("SingleTree")
+	local var1283_upvw = false
+	game:GetService("RunService").Heartbeat:Connect(function(arg1) -- Line 3386
+		--[[ Upvalues[58]:
+			[1]: Character_upvr_3 (readonly)
+			[2]: SkipButton_upvr_2 (readonly)
+			[3]: var827_upvr (readonly)
+			[4]: var1029_upvw (read and write)
+			[5]: LocalPlayer_upvr (readonly)
+			[6]: Humanoid_upvw_2 (readonly)
+			[7]: var836_upvr (readonly)
+			[8]: var1265_upvw (read and write)
+			[9]: var1266_upvw (read and write)
+			[10]: Aurora_upvr (readonly)
+			[11]: game_service_result1_upvr_4 (readonly)
+			[12]: CollectionService_upvr_2 (readonly)
+			[13]: var1268_upvw (read and write)
+			[14]: var1269_upvw (read and write)
+			[15]: var810_upvr (readonly)
+			[16]: CurrentCamera_upvr (readonly)
+			[17]: const_number_upvw_4 (read and write)
+			[18]: var834_upvr (readonly)
+			[19]: var1271_upvw (read and write)
+			[20]: var1272_upvw (read and write)
+			[21]: var1273_upvw (read and write)
+			[22]: tbl_53_upvr (readonly)
+			[23]: var1274_upvw (read and write)
+			[24]: tbl_52_upvr (readonly)
+			[25]: var1275_upvw (read and write)
+			[26]: tbl_29_upvr (readonly)
+			[27]: var1258_upvw (read and write)
+			[28]: HumanoidRootPart_upvr (readonly)
+			[29]: var1276_upvw (read and write)
+			[30]: Info_upvr (readonly)
+			[31]: var1259_upvw (read and write)
+			[32]: FindFirstChild_upvr (readonly)
+			[33]: var1096_upvw (read and write)
+			[34]: var1097_upvw (read and write)
+			[35]: var1098_upvw (read and write)
+			[36]: var1030_upvw (read and write)
+			[37]: Head_upvr_2 (readonly)
+			[38]: Torso_4_upvr (readonly)
+			[39]: var1248_upvw (read and write)
+			[40]: Humanoid_upvw_2 (read and write)
+			[41]: var1278_upvw (read and write)
+			[42]: var1245_upvw (read and write)
+			[43]: var804_upvw (read and write)
+			[44]: var805_upvw (read and write)
+			[45]: var807_upvw (read and write)
+			[46]: TouchEnabled_upvr_2 (readonly)
+			[47]: GamepadEnabled_upvr_2 (readonly)
+			[48]: NoHoldingX_upvr (readonly)
+			[49]: RankedOnes_upvr (readonly)
+			[50]: var1251_upvw (read and write)
+			[51]: tick_result1_upvw_2 (read and write)
+			[52]: S_AutoRun_upvw (read and write)
+			[53]: var840_upvw (read and write)
+			[54]: var1001_upvw (read and write)
+			[55]: var817_result1_2_upvr (readonly)
+			[56]: tick_result1_upvw (read and write)
+			[57]: any_GetTagged_result1_upvr_2 (readonly)
+			[58]: var1283_upvw (read and write)
+		]]
+		-- KONSTANTERROR: [0] 1. Error Block 1 start (CF ANALYSIS FAILED)
+		-- KONSTANTERROR: [0] 1. Error Block 1 end (CF ANALYSIS FAILED)
+		-- KONSTANTERROR: [15] 13. Error Block 274 start (CF ANALYSIS FAILED)
+		-- KONSTANTERROR: [15] 13. Error Block 274 end (CF ANALYSIS FAILED)
+	end)
+	local Total_Kills_Leaderboard_upvr_2 = workspace:FindFirstChild("Total Kills Leaderboard")
+	if not Total_Kills_Leaderboard_upvr_2 then
+		Total_Kills_Leaderboard_upvr_2 = workspace.Map:FindFirstChild("Total Kills Leaderboard")
+	end
+	local function var1285_upvr() -- Line 3768
+		--[[ Upvalues[3]:
+			[1]: Total_Kills_Leaderboard_upvr_2 (readonly)
+			[2]: LocalPlayer_upvr (readonly)
+			[3]: var1074_upvr (readonly)
+		]]
+		-- KONSTANTERROR: [0] 1. Error Block 20 start (CF ANALYSIS FAILED)
+		if not Total_Kills_Leaderboard_upvr_2 then return end
+		local tbl_39 = {}
+		for i_27, v_26 in pairs(Total_Kills_Leaderboard_upvr_2:GetAttributes()) do
+			if string.sub(i_27, 2, #i_27) == "Minimumkills" then
+				table.insert(tbl_39, {i_27, v_26})
+			end
+		end
+		table.sort(tbl_39, function(arg1, arg2) -- Line 3784
+			local var1294
+			if arg1[2] >= arg2[2] then
+				var1294 = false
+			else
+				var1294 = true
+			end
+			return var1294
+		end)
+		local pairs_result1_8, pairs_result2_2, pairs_result3_3 = pairs(tbl_39)
+		-- KONSTANTERROR: [0] 1. Error Block 20 end (CF ANALYSIS FAILED)
+		-- KONSTANTERROR: [60] 46. Error Block 10 start (CF ANALYSIS FAILED)
+		-- KONSTANTERROR: [60] 46. Error Block 10 end (CF ANALYSIS FAILED)
+		-- KONSTANTERROR: [54] 41. Error Block 8 start (CF ANALYSIS FAILED)
+		-- KONSTANTERROR: [54] 41. Error Block 8 end (CF ANALYSIS FAILED)
+	end
+	if Total_Kills_Leaderboard_upvr_2 then
+		Total_Kills_Leaderboard_upvr_2:GetAttributeChangedSignal("Update"):Connect(var1285_upvr)
+	end
+	LocalPlayer_upvr:GetAttributeChangedSignal("Kills"):Connect(var1285_upvr)
+	LocalPlayer_upvr:GetAttributeChangedSignal("CountdownRanked"):Connect(function() -- Line 3814
+		--[[ Upvalues[2]:
+			[1]: LocalPlayer_upvr (readonly)
+			[2]: game_service_result1_upvr_4 (readonly)
+		]]
+		-- KONSTANTWARNING: Variable analysis failed. Output will have some incorrect variable assignments
+		local clone_4 = game.ReplicatedStorage.Countdown:Clone()
+		clone_4.Parent = LocalPlayer_upvr.PlayerGui
+		shared.sfx({
+			SoundId = "rbxassetid://13356393533";
+			Parent = workspace;
+			Name = "Countdown";
+			Volume = 2;
+		}):Play()
+		local var1313
+		for i_28 = 1, 4 do
+			local function INLINED_4() -- Internal function, doesn't exist in bytecode
+				var1313 = 4 - i_28
+				return var1313
+			end
+			if i_28 == 4 or not INLINED_4() then
+				var1313 = "Go"
+			end
+			local var1314 = clone_4[var1313]
+			var1313 = var1314.Size
+			var1314.Size = UDim2.new(0, 0, 0, 0)
+			if i_28 < 4 then
+				var1314.Rotation = math.random(-55, 55)
+			end
+			var1314.Visible = true
+			var1314.ZIndex += 1
+			if i_28 >= 4 or not Enum.EasingStyle.Back then
+			end
+			game_service_result1_upvr_4:Create(var1314, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+				Size = var1313;
+				Rotation = 0;
+			}):Play()
+			if i_28 == 4 then
+				local clone = var1314:Clone()
+				clone.Size = UDim2.new(0, 0, 0, 0)
+				clone.Visible = true
+				clone.ZIndex -= 1
+				clone.Rotation = 0
+				clone.ImageLabel.ImageTransparency = 0.5
+				clone.Parent = var1314.Parent
+				game_service_result1_upvr_4:Create(clone, TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+					Size = var1313;
+				}):Play()
+				game_service_result1_upvr_4:Create(clone.ImageLabel, TweenInfo.new(1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+					Size = UDim2.new(2, 0, 2, 0);
+					ImageTransparency = 0.9;
+				}):Play()
+			end
+			if i_28 == 4 then
+			else
+			end
+			wait(1)
+			if i_28 == 4 then
+				for _, v_27_upvr in pairs({var1314, clone}) do
+					game_service_result1_upvr_4:Create(v_27_upvr, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+						Size = UDim2.new(0, 0, 0, 0);
+					}):Play()
+					task.delay(0.15, function() -- Line 3881
+						--[[ Upvalues[1]:
+							[1]: v_27_upvr (readonly)
+						]]
+						v_27_upvr:Destroy()
+					end)
+				end
+			else
+				var1314:Destroy()
+			end
+		end
+	end)
+	pcall(function() -- Line 3891
+		--[[ Upvalues[1]:
+			[1]: var1285_upvr (readonly)
+		]]
+		if shared.lastxd then
+			shared.lastxd()
+			shared.lastxd = nil
+		end
+		var1285_upvr()
+	end)
+	local DiedTime_2 = LocalPlayer_upvr:GetAttribute("DiedTime")
+	if not DiedTime_2 then
+		DiedTime_2 = 0
+	end
+	if 1 <= DiedTime_2 then
+		local clone_5_upvr = game.ReplicatedStorage.Resources.Vig:Clone()
+		clone_5_upvr.Parent = LocalPlayer_upvr.PlayerGui.ShiftLock
+		workspace:GetAttributeChangedSignal("FoundWinner"):Connect(function() -- Line 3901
+			--[[ Upvalues[2]:
+				[1]: game_service_result1_upvr_4 (readonly)
+				[2]: clone_5_upvr (readonly)
+			]]
+			game_service_result1_upvr_4:Create(clone_5_upvr, TweenInfo.new(1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+				ImageTransparency = 1;
+			}):Play()
+		end)
+	end
+	clone_5_upvr = task.delay
+	clone_5_upvr(0.1, function() -- Line 3908
+		--[[ Upvalues[2]:
+			[1]: LocalPlayer_upvr (readonly)
+			[2]: var834_upvr (readonly)
+		]]
+		if LocalPlayer_upvr:GetAttribute("Teammate") then
+			while task.wait(0.25) do
+				if 2 <= (LocalPlayer_upvr:GetAttribute("DiedTime") or 0) then
+					local Hotbar = LocalPlayer_upvr.PlayerGui:FindFirstChild("Hotbar")
+					if Hotbar then
+						Hotbar.Enabled = false
+					end
+				end
+				var834_upvr({
+					Goal = "Camera CFrame";
+					CFrame = workspace.CurrentCamera.CFrame;
+				})
+			end
+		end
+	end)
+	clone_5_upvr = Character_upvr_3:FindFirstChild("IntroBind")
+	local var1333 = clone_5_upvr
+	if not var1333 then
+		var1333 = Character_upvr_3:WaitForChild("IntroBind", 2)
+	end
+	if not var1333 then return end
+	local tick_result1_upvr_3 = tick()
+	task.delay(0, function() -- Line 3934
+		--[[ Upvalues[1]:
+			[1]: tick_result1_upvr_3 (readonly)
+		]]
+		if not workspace:GetAttribute("zzz") then
+			workspace:SetAttribute("zzz", true)
+			print("CLIENT LOADED", tick() - tick_result1_upvr_3)
+		end
+	end)
+	if var1333 then
+		repeat
+			if 0 < Humanoid_upvw_2.WalkSpeed and Humanoid_upvw_2.MoveDirection ~= Vector3.new() then
+				var834_upvr({
+					Goal = "Disable Intro";
+				})
+			end
+			task.wait()
+		until 2.5 < tick() - tick() and not var1333.Parent
+		if tostring(Character_upvr_3) == "YungCrepetics" then return end
+		local ExperienceNotificationService_upvr = game:GetService("ExperienceNotificationService")
+		local function _() -- Line 3956, Named "canPromptOptIn"
+			--[[ Upvalues[1]:
+				[1]: ExperienceNotificationService_upvr (readonly)
+			]]
+			local pcall_result1_2, pcall_result2_4 = pcall(function() -- Line 3957
+				--[[ Upvalues[1]:
+					[1]: ExperienceNotificationService_upvr (copied, readonly)
+				]]
+				return ExperienceNotificationService_upvr:CanPromptOptInAsync()
+			end)
+			return pcall_result1_2 and pcall_result2_4
+		end
+		local pcall_result1_4, pcall_result2_3 = pcall(function() -- Line 3957
+			--[[ Upvalues[1]:
+				[1]: ExperienceNotificationService_upvr (readonly)
+			]]
+			return ExperienceNotificationService_upvr:CanPromptOptInAsync()
+		end)
+		if pcall_result1_4 and pcall_result2_3 then
+			local _, _ = pcall(function() -- Line 3965
+				--[[ Upvalues[1]:
+					[1]: ExperienceNotificationService_upvr (readonly)
+				]]
+				ExperienceNotificationService_upvr:PromptOptIn()
+			end)
+		end
+	end
+end
